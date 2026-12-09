@@ -32,6 +32,19 @@ python scripts/clean_data.py
 ```
 *Poznámka: Tento krok slouží pouze pro generování statického CSV pro EDA a vizualizaci. Pro samotné strojové učení není vyžadován.*
 
+### Explorační analýza a kontrola dat (volitelné)
+
+```bash
+python scripts/data_quality_report.py
+python scripts/plot_data.py
+python scripts/analyze_features.py
+```
+
+První skript vypíše souhrn před a po čištění, druhý zobrazí kontrolní grafy.
+Analýza příznaků uloží grafy včetně PCA a Kernel PCA do `outputs/eda/plots/`.
+Přepínač `--show` je zároveň zobrazí. Imputace příznaků probíhá bez známek G1–G3
+a platné hodnoty absencí zůstávají zachované.
+
 ### 2. Spuštění kompletního testování prediktivních modelů (hlavní běh)
 ```bash
 python scripts/test_models.py
