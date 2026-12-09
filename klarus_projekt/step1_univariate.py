@@ -17,8 +17,8 @@ import numpy as np
 from pathlib import Path
 
 # ─── config ──────────────────────────────────────────────────────────────────
-DATA_FILE = "student_cleaned.csv"
-OUT_DIR   = Path(".")   # save PNGs next to this script
+DATA_FILE = Path(__file__).resolve().parent / "student_cleaned.csv"
+OUT_DIR = Path(__file__).resolve().parent   # save PNGs next to this script
 
 PALETTE_HIST = "#4C72B0"
 PALETTE_BAR  = "muted"

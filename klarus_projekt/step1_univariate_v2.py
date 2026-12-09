@@ -38,8 +38,8 @@ from viz_style import (
 )
 
 # ─── config ──────────────────────────────────────────────────────────────────
-DATA_FILE = "student_cleaned.csv"
-OUT_DIR = Path(".")
+DATA_FILE = Path(__file__).resolve().parent / "student_cleaned.csv"
+OUT_DIR = Path(__file__).resolve().parent
 RNG = np.random.default_rng(42)
 
 # ─── delete previous step1 images ────────────────────────────────────────────

@@ -39,9 +39,10 @@ Tým: Nikola Čechová, Michaela Roušová, Klára Selingrová · předmět VMM 
 
 ## 2. Pravidla pro AI agenty (důležité)
 
-1. **NESPOUŠTĚJ `report/generate_pptx.py`.** Vytvoří prezentaci znovu od nuly a **přepíše
-   všechny ruční úpravy** (texty, barvy, opravy, poznámky). Finální `prezentace.pptx` byla
-   po vygenerování hodně ručně upravovaná.
+1. **Finální prezentace je `report/prezentace.pptx`** a byla po vygenerování hodně ručně upravovaná
+   (texty, barvy, opravy, poznámky). `report/generate_pptx.py` ukládá jen do
+   `prezentace_vygenerovana.pptx`, takže ji nepřepíše. Vygenerovanou verzi ale **nepoužívej místo
+   finální**, chybí v ní všechny ruční úpravy.
 2. Prezentaci upravuj **jen přímo** (PowerPoint nebo `python-pptx` na konkrétní tvary)
    a **předtím si udělej zálohu**. Soubor nesmí být otevřený v PowerPointu (pozná se podle
    souboru `~$prezentace.pptx`).
@@ -269,19 +270,34 @@ Stejné poznámky jsou přímo v `prezentace.pptx` v poznámkách pod každým s
 
 ## 9. Jak to spustit
 
+Všechno potřebné (data, skripty, meme šablony) je v repu. Nic se nestahuje a nic nesahá na lokální cesty.
+Všechny skripty hledají soubory relativně ke svému umístění, takže je lze spouštět odkudkoli.
+
 ```bash
-pip install numpy pandas scipy scikit-learn matplotlib seaborn python-pptx
-python report/generate_report.py      # ≈ 2 min → report.html, report.pdf, figures/, pptx_data.json
-# python report/generate_pptx.py     # NESPOUŠTĚT – přepsal by ručně upravenou prezentaci!
+git clone -b klarus https://github.com/klaraseli/VMM-projekt
+cd VMM-projekt/klarus_projekt
+pip install -r requirements.txt
+
+python spustit_vse.py          # hlavní report: report/report.html, report.pdf, figures/, pptx_data.json (≈ 2 min)
+python spustit_vse.py --vse    # + starší průzkum (step0–4, analysis/), memy a vygenerovaná prezentace (≈ 5–10 min)
 ```
 
-Spouštět z této složky (`klarus_projekt/`). Skript čte `student_performance_Final.csv` o úroveň
-výš než `report/`. PDF se tvoří přes headless Edge/Chrome. Když není k dispozici, vznikne jen HTML.
+Jednotlivě:
 
-Memy:
-- `memes/hotove/*.jpg` jsou hotové obrázky.
-- `memes/make_real_memes.py` je vytváří z prázdných šablon z imgflip.com. Šablony nejsou v repu, stáhly by se do `memes/templates/`: `fine.jpg`, `drake.jpg`, `boyfriend.jpg`, `pigeon.jpg`, `brain.jpg`, `buttons.jpg`.
-- `memes/make_memes.py` dělá grafové vtipy `memes/meme_*.png`.
+| Příkaz | Výstup |
+|---|---|
+| `python report/generate_report.py` | **finální report** `report/report.html` + `report.pdf` + `report/figures/` + `report/pptx_data.json` |
+| `python report/generate_pptx.py` | `report/prezentace_vygenerovana.pptx`: čistě vygenerovaná prezentace bez ručních úprav. **Finální `prezentace.pptx` se nepřepisuje.** |
+| `python step0_data_preparation.py` … `step4_storytelling.py` | starší průzkum: `student_cleaned.csv`, `step*.png`, `step*.csv` |
+| `python analysis/run_all.py` | starší anglický report `report.html` v kořeni + `plots/` |
+| `python memes/make_real_memes.py` | `memes/hotove/*.jpg` ze šablon v `memes/templates/` |
+| `python memes/make_memes.py` | grafové vtipy `memes/meme_*.png` |
+
+Poznámky:
+- PDF se tvoří přes headless Edge/Chrome, pokud je v systému. Jinak vznikne jen HTML (Tisk → Uložit jako PDF).
+- Výsledky jsou reprodukovatelné (`random_state = 42`). Drobné rozdíly v desetinných místech
+  mohou vzniknout jen u jiných verzí knihoven (t-SNE, k-means).
+- Memy: Windows/macOS použijí Impact/Arial, Linux bez nich DejaVu Sans (jiný vzhled písma, stejný obsah).
 
 ---
 
@@ -290,13 +306,15 @@ Memy:
 ```
 klarus_projekt/
 ├── README.md                      ← tento průvodce
+├── requirements.txt               ← potřebné knihovny
+├── spustit_vse.py                 ← spustí všechno (python spustit_vse.py [--vse])
 ├── student_performance_Final.csv  ← surová data (vstup reportu)
 ├── report/                        ← FINÁLNÍ VÝSTUPY
 │   ├── prezentace.pptx            ← finální prezentace (ručně upravená, s poznámkami)
 │   ├── report.html / report.pdf   ← kompletní report (zdroj pravdy pro čísla a testy)
 │   ├── figures/                   ← obrázky reportu (01–38)
 │   ├── generate_report.py         ← výpočet všeho
-│   ├── generate_pptx.py           ← původní generátor prezentace (NESPOUŠTĚT)
+│   ├── generate_pptx.py           ← původní generátor → prezentace_vygenerovana.pptx (finální nepřepisuje)
 │   ├── pptx_data.json             ← čísla pro prezentaci
 │   └── README.md                  ← technický popis reportu (počet slidů tam už neplatí)
 ├── konzultace.pptx / .pdf         ← podklady z konzultace (+ šablona vzhledu prezentace)

@@ -74,8 +74,8 @@ from viz_style import (
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-DATA_FILE = "student_cleaned.csv"
-OUT_DIR = Path(".")
+DATA_FILE = Path(__file__).resolve().parent / "student_cleaned.csv"
+OUT_DIR = Path(__file__).resolve().parent
 RANDOM_STATE = 42
 
 # ─── remove previous step3 images ────────────────────────────────────────────

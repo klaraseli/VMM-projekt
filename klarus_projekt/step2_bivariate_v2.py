@@ -49,8 +49,8 @@ from viz_style import (
 sys.stdout.reconfigure(encoding="utf-8")
 
 # ─── config ──────────────────────────────────────────────────────────────────
-DATA_FILE = "student_cleaned.csv"
-OUT_DIR = Path(".")
+DATA_FILE = Path(__file__).resolve().parent / "student_cleaned.csv"
+OUT_DIR = Path(__file__).resolve().parent
 
 # ─── delete previous step2 images ────────────────────────────────────────────
 old = sorted(f for f in os.listdir(OUT_DIR)

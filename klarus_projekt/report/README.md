@@ -1,5 +1,6 @@
 > **Pozor:** popis níže je technický popis generátorů. Finální `prezentace.pptx` byla po vygenerování
-> ručně upravená (17 slidů, s poznámkami). **`generate_pptx.py` už nespouštějte.**
+> ručně upravená (17 slidů, s poznámkami). `generate_pptx.py` teď ukládá do `prezentace_vygenerovana.pptx`
+> a finální prezentaci nepřepisuje.
 > Hlavní průvodce je v [`../README.md`](../README.md).
 
 # Report – Úspěšnost studentů (VMM)
@@ -7,7 +8,7 @@
 Celý report se generuje jedním skriptem ze surových dat `../student_performance_Final.csv`.
 
 ```bash
-python projekt/report/generate_report.py
+python report/generate_report.py
 ```
 
 Výstupy (vše v této složce):
@@ -18,12 +19,13 @@ Výstupy (vše v této složce):
 | `report.pdf` | stejný report jako PDF (vytváří se automaticky přes Microsoft Edge / Chrome v headless režimu) |
 | `figures/*.png` | všechny obrázky zvlášť (např. pro prezentaci) |
 | `pptx_data.json` | spočítaná čísla a texty pro prezentaci |
-| `prezentace.pptx` | prezentace (21 snímků), vytváří ji `generate_pptx.py` |
+| `prezentace.pptx` | **finální** prezentace (ručně upravená) |
+| `prezentace_vygenerovana.pptx` | čistě vygenerovaná verze z `generate_pptx.py` (bez ručních úprav) |
 
 Prezentace (spustit až po `generate_report.py`):
 
 ```bash
-python projekt/report/generate_pptx.py
+python report/generate_pptx.py
 ```
 
 Prezentace přebírá vzhled ze souboru `../konzultace.pptx` a dá se celá upravovat:

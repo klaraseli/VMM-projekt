@@ -760,7 +760,7 @@ html = f"""<!DOCTYPE html>
   <div class="callout">
     <h3>Commands</h3>
     <p style="font-family:ui-monospace,Consolas,monospace;font-size:14px;line-height:1.9">
-      cd "C:/Users/Acer Aspire/Desktop/7. semestr/VMM/projekt"<br>
+      cd klarus_projekt<br>
       python analysis/run_all.py
     </p>
   </div>

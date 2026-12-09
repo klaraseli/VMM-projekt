@@ -19,8 +19,8 @@ from scipy import stats
 from pathlib import Path
 
 # ─── config ──────────────────────────────────────────────────────────────────
-DATA_FILE = "student_cleaned.csv"
-OUT_DIR   = Path(".")
+DATA_FILE = Path(__file__).resolve().parent / "student_cleaned.csv"
+OUT_DIR = Path(__file__).resolve().parent
 
 sns.set_theme(style="whitegrid", font_scale=1.05)
 

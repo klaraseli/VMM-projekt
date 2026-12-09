@@ -14,14 +14,17 @@ Pipeline:
 """
 
 import numpy as np
+from pathlib import Path
+
 import pandas as pd
 from sklearn.impute import KNNImputer
 from sklearn.neighbors import NearestNeighbors
 
 # ─────────────────────────── configuration ───────────────────────────────────
 
-RAW_FILE    = "student_performance_Final.csv"
-CLEAN_FILE  = "student_cleaned.csv"
+HERE = Path(__file__).resolve().parent
+RAW_FILE = HERE / "student_performance_Final.csv"
+CLEAN_FILE = HERE / "student_cleaned.csv"
 KNN_NEIGHBORS = 5
 
 # Valid numerical bounds (values outside → NaN)

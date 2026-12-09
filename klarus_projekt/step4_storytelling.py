@@ -43,8 +43,8 @@ from viz_style import (
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-DATA_FILE = "student_cleaned.csv"
-OUT_DIR = Path(".")
+DATA_FILE = Path(__file__).resolve().parent / "student_cleaned.csv"
+OUT_DIR = Path(__file__).resolve().parent
 PASS_MARK = 10          # assumption: Portuguese 0-20 scale; not stated in the supplied docs
 RANDOM_STATE = 42
 

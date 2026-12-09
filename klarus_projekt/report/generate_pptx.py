@@ -30,7 +30,7 @@ from pptx.util import Emu, Inches, Pt
 HERE = Path(__file__).resolve().parent
 FIG = HERE / "figures"
 TEMPLATE = HERE.parent / "konzultace.pptx"      # stejný vzhled (motiv Office, 16:9) jako konzultace
-OUT = HERE / "prezentace.pptx"
+OUT = HERE / "prezentace_vygenerovana.pptx"   # NE prezentace.pptx – ta je finální a ručně upravená
 SPEAKER_NOTES = False                            # True = přidat poznámky řečníka (H0/H1, testy) z reportu
 D = json.loads((HERE / "pptx_data.json").read_text(encoding="utf-8"))
 FIGS = {f["name"]: f for f in D["figures"]}

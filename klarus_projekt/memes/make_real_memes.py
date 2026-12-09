@@ -8,8 +8,20 @@ HERE = Path(__file__).parent
 TPL = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "templates"
 OUT = HERE / "hotove"
 OUT.mkdir(exist_ok=True)
-IMPACT = "C:/Windows/Fonts/impact.ttf"
-ARIAL_B = "C:/Windows/Fonts/arialbd.ttf"
+def _font(*names):
+    """Najde font v systému (Windows/Linux/macOS); jinak použije DejaVu Sans Bold z matplotlibu."""
+    from matplotlib import font_manager
+    for n in names:
+        for d in ("C:/Windows/Fonts", "/usr/share/fonts/truetype/msttcorefonts", "/Library/Fonts",
+                  "/System/Library/Fonts/Supplemental"):
+            p = Path(d) / n
+            if p.exists():
+                return str(p)
+    return font_manager.findfont(font_manager.FontProperties(family="DejaVu Sans", weight="bold"))
+
+
+IMPACT = _font("impact.ttf", "Impact.ttf")
+ARIAL_B = _font("arialbd.ttf", "Arial Bold.ttf")
 
 
 def wrap(draw, text, font, max_w):
