@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Performance — Visual Analysis Report</title>
+<style>
+:root{
+  --ink:#0B0B0F; --ink2:#3F3F46; --muted:#71717A;
+  --line:#E4E4E7; --bg:#F5F5F7; --card:#FFFFFF;
+  --blue:#2563EB; --orange:#F97316; --green:#10B981;
+  --pink:#DB2777; --violet:#7C3AED; --red:#D03B3B;
+  --pass:#0CA30C; --amber:#CA8A04;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:16px; line-height:1.65;
+}
+a{color:var(--blue); text-decoration:none}
+a:hover{text-decoration:underline}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:.88em;
+     background:#F4F4F5; padding:.12em .35em; border-radius:4px; color:var(--ink2)}
+.wrap{max-width:1180px; margin:0 auto; padding:0 26px 80px}
+header.hero{
+  background:#0B0B0F; color:#fff; padding:56px 0 44px; margin-bottom:34px;
+  border-bottom:6px solid; border-image:linear-gradient(90deg,var(--blue),var(--violet),var(--pink),var(--orange)) 1;
+}
+header.hero .wrap{padding-bottom:0}
+.eyebrow{font-size:12px; letter-spacing:.16em; text-transform:uppercase;
+         color:#A1A1AA; font-weight:700; margin-bottom:12px}
+h1{font-size:clamp(34px,4.5vw,54px); line-height:1.05; margin:0 0 16px;
+   letter-spacing:-.025em; font-weight:800}
+.hero p.lead{font-size:19px; color:#D4D4D8; max-width:850px; margin:0 0 20px}
+.hero .meta{display:flex; flex-wrap:wrap; gap:10px; margin-top:22px}
+.chip{background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.16);
+      padding:6px 12px; border-radius:999px; font-size:13px; color:#E4E4E7}
+nav.toc{position:sticky; top:0; z-index:50; background:rgba(255,255,255,.92);
+        backdrop-filter:blur(10px); border-bottom:1px solid var(--line);
+        padding:10px 0; margin-bottom:30px}
+nav.toc .wrap{display:flex; flex-wrap:wrap; gap:8px; padding-bottom:0}
+nav.toc a{font-size:13px; font-weight:650; color:var(--ink2); padding:6px 11px;
+          border-radius:999px; border:1px solid var(--line); background:#fff}
+nav.toc a:hover{background:#EFF6FF; border-color:#BFDBFE; color:var(--blue); text-decoration:none}
+section{margin:54px 0}
+.sec-head{display:flex; align-items:baseline; gap:14px; margin-bottom:8px}
+.sec-num{font-size:13px; font-weight:800; letter-spacing:.08em; color:var(--blue);
+         background:#EFF6FF; border:1px solid #BFDBFE; padding:4px 10px; border-radius:999px}
+h2{font-size:clamp(26px,3vw,36px); letter-spacing:-.02em; margin:0; font-weight:800}
+.sec-intro{color:var(--ink2); max-width:920px; margin:10px 0 26px; font-size:17px}
+h3{font-size:20px; letter-spacing:-.01em; margin:0; font-weight:750}
+h4{font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted);
+   margin:0 0 6px; font-weight:800}
+.stats{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:28px 0}
+.stat{background:var(--card); border:1px solid var(--line); border-radius:14px;
+      padding:20px 20px 18px; border-top:4px solid var(--accent);
+      box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.stat-value{font-size:38px; font-weight:850; letter-spacing:-.03em; line-height:1; color:var(--ink)}
+.stat-label{font-size:14px; font-weight:750; margin-top:8px}
+.stat-note{font-size:13px; color:var(--muted); margin-top:3px}
+.callout{background:#fff; border:1px solid var(--line); border-left:5px solid var(--blue);
+         border-radius:12px; padding:18px 22px; margin:24px 0}
+.callout.warn{border-left-color:var(--orange)}
+.callout.good{border-left-color:var(--pass)}
+.callout h3{font-size:17px; margin-bottom:8px}
+.callout p{margin:0; color:var(--ink2)}
+ul.clean{margin:8px 0 0; padding-left:20px}
+ul.clean li{margin:6px 0}
+.fig-card{background:var(--card); border:1px solid var(--line); border-radius:16px;
+          padding:22px 22px 20px; margin:30px 0; box-shadow:0 1px 3px rgba(0,0,0,.045)}
+.fig-head{display:flex; gap:14px; align-items:flex-start; margin-bottom:14px}
+.fig-num{flex:none; font-size:12px; font-weight:850; letter-spacing:.06em;
+         color:#fff; background:var(--ink); padding:5px 9px; border-radius:7px; margin-top:2px}
+.fig-titles{display:flex; flex-direction:column; gap:2px}
+.script{font-size:12px; color:var(--muted)}
+.fig-link{display:block; border-radius:10px; overflow:hidden; border:1px solid var(--line);
+          background:#fff}
+.fig-link img{display:block; width:100%; height:auto}
+figcaption{margin-top:16px}
+.what{font-size:16px; color:var(--ink2); margin:0 0 14px}
+.read-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px;
+           border-top:1px solid var(--line); padding-top:14px}
+.read-grid p{margin:0; font-size:14.5px; color:var(--ink2)}
+table{width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line);
+      border-radius:12px; overflow:hidden; font-size:14.5px; margin:18px 0}
+th{background:#FAFAFA; text-align:left; font-size:12px; letter-spacing:.06em;
+   text-transform:uppercase; color:var(--muted); padding:11px 13px; border-bottom:1px solid var(--line)}
+td{padding:11px 13px; border-bottom:1px solid #F0F0F2; color:var(--ink2); vertical-align:top}
+tr:last-child td{border-bottom:none}
+td strong{color:var(--ink)}
+.num{font-variant-numeric:tabular-nums; white-space:nowrap}
+.pill{display:inline-block; font-size:12px; font-weight:750; padding:2px 8px;
+      border-radius:999px; background:#F4F4F5; color:var(--ink2)}
+.pill.good{background:#DCFCE7; color:#166534}
+.pill.warn{background:#FFEDD5; color:#9A3412}
+.pill.bad{background:#FEE2E2; color:#991B1B}
+.two-col{display:grid; grid-template-columns:1fr 1fr; gap:20px}
+.note{font-size:13.5px; color:var(--muted)}
+footer{border-top:1px solid var(--line); margin-top:70px; padding-top:24px;
+       color:var(--muted); font-size:13.5px}
+@media(max-width:900px){
+  .stats{grid-template-columns:1fr 1fr}
+  .read-grid,.two-col{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .stats{grid-template-columns:1fr}
+  .wrap{padding:0 16px 60px}
+  .fig-card{padding:15px}
+}
+@media print{
+  nav.toc{display:none}
+  body{background:#fff; font-size:12px}
+  .fig-card{break-inside:avoid; box-shadow:none}
+  table{break-inside:avoid}
+  header.hero{background:#0B0B0F !important; -webkit-print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">VMM · Multivariate Data Analysis · 2026</div>
+    <h1>Student performance,<br>drawn from the data.</h1>
+    <p class="lead">
+      A reproducible visual analysis of <strong>649 Portuguese secondary students</strong>.
+      Every figure below is rendered by a Python script from <code style="background:rgba(255,255,255,.12);color:#E4E4E7">student_cleaned.csv</code>
+      at run time — no AI-generated images, no hand-drawn charts.
+    </p>
+    <div class="meta">
+      <span class="chip">20 figures</span>
+      <span class="chip">5 scripts</span>
+      <span class="chip">pass mark = 10 / 20 (assumption)</span>
+      <span class="chip">generated 2026-11-05</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap">
+  <a href="#overview">Overview</a>
+  <a href="#reading">How to read</a>
+  <a href="#univariate">1 · Univariate</a>
+  <a href="#bivariate">2 · Bivariate</a>
+  <a href="#multivariate">3 · Multivariate</a>
+  <a href="#storytelling">4 · Storytelling</a>
+  <a href="#dropped">What was dropped</a>
+  <a href="#methods">Methods &amp; limits</a>
+  <a href="#reproduce">Reproduce</a>
+</div></nav>
+
+<div class="wrap">
+
+<section id="overview">
+  <div class="sec-head"><span class="sec-num">00</span><h2>The short version</h2></div>
+  <p class="sec-intro">
+    Four research questions drove the analysis: what background factors are associated with the final
+    grade, what latent dimensions underlie the descriptive variables, whether students form distinct
+    segments, and how the patterns differ across sex, address and school.
+  </p>
+
+  <div class="stats">
+    
+      <div class="stat" style="--accent:#2563EB">
+        <div class="stat-value">649</div>
+        <div class="stat-label">Students</div>
+        <div class="stat-note">33 raw attributes, 3 period grades</div>
+      </div>
+    
+      <div class="stat" style="--accent:#0CA30C">
+        <div class="stat-value">84.6%</div>
+        <div class="stat-label">Pass rate</div>
+        <div class="stat-note">549 pass · 100 fail</div>
+      </div>
+    
+      <div class="stat" style="--accent:#7C3AED">
+        <div class="stat-value">11.9</div>
+        <div class="stat-label">Mean final grade</div>
+        <div class="stat-note">median 12 · scale 0–20</div>
+      </div>
+    
+      <div class="stat" style="--accent:#D03B3B">
+        <div class="stat-value">-0.45</div>
+        <div class="stat-label">Past failures · ρ</div>
+        <div class="stat-note">strongest background signal</div>
+      </div>
+    
+      <div class="stat" style="--accent:#F97316">
+        <div class="stat-value">+36 pp</div>
+        <div class="stat-label">Aspiration pass gap</div>
+        <div class="stat-note">52% → 88%</div>
+      </div>
+    
+      <div class="stat" style="--accent:#DB2777">
+        <div class="stat-value">3</div>
+        <div class="stat-label">Student segments</div>
+        <div class="stat-note">pass rates 68% / 79% / 96%</div>
+      </div>
+  </div>
+
+  <div class="callout good">
+    <h3>Five findings worth presenting</h3>
+    <ul class="clean">
+      <li><strong>Prior grades dominate.</strong> G2 correlates with G3 at ρ = 0.94; it alone explains about 84% of G3 variance. Any model without G1/G2 has a much lower ceiling.</li>
+      <li><strong>Among background variables, past failures lead.</strong> ρ = -0.45, followed by higher-ed aspiration (+0.35), school (-0.28), mother's education (+0.28) and study time (+0.28). All are moderate — no single background variable explains the grade.</li>
+      <li><strong>Absences are weak overall but a real tail risk.</strong> ρ = -0.09, yet the 11+ absence band averages 10.79 vs 11.85 for zero absences.</li>
+      <li><strong>Two latent axes:</strong> socioeconomic advantage / engagement (PC1) and risk behaviour (PC2). Eight PCs are needed for 50% of variance, so the structure is broad and factor scores are summaries, not measurements.</li>
+      <li><strong>Three soft segments.</strong> The high-risk, lower-SES group passes at 68% vs 96% for the low-risk, higher-SES group — but silhouette is only 0.14, so these are prioritisation aids, not labels for individuals.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="reading">
+  <div class="sec-head"><span class="sec-num">01</span><h2>How to read the charts</h2></div>
+  <p class="sec-intro">The same conventions are used across all 20 figures.</p>
+  <div class="two-col">
+    <div class="callout">
+      <h3>Numbers and effect sizes</h3>
+      <ul class="clean">
+        <li><strong>Spearman ρ</strong> — rank correlation. |ρ| &lt; .10 negligible, .10–.30 weak, .30–.50 moderate, &gt; .50 strong.</li>
+        <li><strong>ε² (epsilon-squared)</strong> — share of grade-rank variance explained by a grouping. ≈ .01 small, ≈ .06 medium, ≥ .14 large.</li>
+        <li><strong>Wilson CI</strong> — a 95% interval for a pass rate; wide intervals mean a small group.</li>
+        <li><strong>p-values</strong> are exploratory and not corrected for multiple comparisons.</li>
+      </ul>
+    </div>
+    <div class="callout">
+      <h3>Chart anatomy</h3>
+      <ul class="clean">
+        <li><strong>Violin</strong> — width is the density of students at that grade; the printed number is the median; red dotted line is the pass mark.</li>
+        <li><strong>Heatmap</strong> — red is positive, blue is negative, white is zero. Numbers are printed in every cell.</li>
+        <li><strong>Biplot</strong> — points are students; arrows point toward high values of a feature. Arrow length shows loading strength.</li>
+        <li><strong>t-SNE</strong> — only local neighbourhoods are meaningful; gap sizes are not distances.</li>
+        <li><strong>Palette</strong> — vivid categorical hues were checked for protan/deuteran separation; pass/fail uses reserved green/red and is always labelled.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout warn">
+    <h3>Two things this report does not claim</h3>
+    <p>
+      The data are observational, so every association is non-causal. And the pass mark of 10 is an
+      assumption: the dataset documentation mentions a pass/fail task but does not state the cutoff.
+      Confirm both with the supervisor before presenting.
+    </p>
+  </div>
+</section>
+
+<section id="univariate">
+  <div class="sec-head"><span class="sec-num">02</span><h2>Step 1 · Univariate analysis</h2></div>
+  <p class="sec-intro">
+    Five figures describe the shape of the target, the class balance, and the distributions that
+    later methods have to cope with. The original pipeline had eight plots here; the age, skewness and
+    nominal-job views were folded into the panels below because they repeated the same message.
+  </p>
+  
+    <figure class="fig-card" id="fig01">
+      <div class="fig-head">
+        <span class="fig-num">Fig 01</span>
+        <div class="fig-titles">
+          <h3>Grade distributions: G1, G2 and G3</h3>
+          <span class="script">rendered by <code>analysis/01_univariate.py</code></span>
+        </div>
+      </div>
+      <a class="fig-link" href="plots/fig01_grades_distribution.png" target="_blank" rel="noopener">
+        <img src="plots/fig01_grades_distribution.png" alt="Overlaid distributions of grades G1, G2 and G3 with the pass mark" loading="lazy">
+      </a>
+      <figcaption>
+        <p class="what"><strong>What it shows.</strong> Kernel-density curves and histograms for the three period grades. G3 (the target) has mean 11.91, median 12, skew -0.91; the dashed red line is the assumed pass mark of 10.</p>
+        <div class="read-grid">
+          <div><h4>How to read it</h4><p>Each curve is a smoothed distribution of grades; the dotted vertical lines are means. A left-skewed curve (negative skew) has a long tail of low grades and most mass above the middle.</p></div>
+          <div><h4>Why it matters</h4><p>The target is not symmetric. A model that predicts the mean will look good on most students but will miss the low tail — exactly the students an intervention would target. Accuracy is also misleading because 84.6% already pass.</p></div>
+        </div>
+      </figcaption>
+    </figure>
+    
+    <figure class="fig-card" id="fig02">
+      <div class="fig-head">
+        <span class="fig-num">Fig 02</span>
+        <div class="fig-titles">
+          <h3>Class balance and grade-band composition</h3>
+          <span class="script">rendered by <code>analysis/01_univariate.py</code></span>
+        </div>
+      </div>
+      <a class="fig-link" href="plots/fig02_class_balance.png" target="_blank" rel="noopener">
+        <img src="plots/fig02_class_balance.png" alt="Grade-band bar chart and pass/fail donut" loading="lazy">
+      </a>
+      <figcaption>
+        <p class="what"><strong>What it shows.</strong> Left: students in each grade band. Right: the pass/fail split (549 pass, 100 fail).</p>
+        <div class="read-grid">
+          <div><h4>How to read it</h4><p>The bands are ordered from Fail to Excellent. The donut shows the binary target that a classifier would use; the centre number is the share passing.</p></div>
+          <div><h4>Why it matters</h4><p>84.6% pass, so a trivial 'everyone passes' classifier scores 84.6% accuracy. Use balanced accuracy, F1 or recall for the fail class instead. Only 12.6% reach the top band, so the grade target is also top-heavy.</p></div>
+        </div>
+      </figcaption>
+    </figure>
+    
+    <figure class="fig-card" id="fig03">
+      <div class="fig-head">
+        <span class="fig-num">Fig 03</span>
+        <div class="fig-titles">
+          <h3>Balance of all 13 binary features</h3>
+          <span class="script">rendered by <code>analysis/01_univariate.py</code></span>
+        </div>
+      </div>
+      <a class="fig-link" href="plots/fig03_binary_balance.png" target="_blank" rel="noopener">
+        <img src="plots/fig03_binary_balance.png" alt="100% stacked bars for all binary features" loading="lazy">
+      </a>
+      <figcaption>
+        <p class="what"><strong>What it shows.</strong> Each bar is split into the two levels of one flag; the labels show the share in each level.</p>
+        <div class="read-grid">
+          <div><h4>How to read it</h4><p>Long blue segments mean the flag is mostly 0; long orange segments mean mostly 1. The dashed line at 50% is the balanced case.</p></div>
+          <div><h4>Why it matters</h4><p>Several flags are rare: paid support 6%, school support 10.5%; two are near-universal: higher-ed aspiration 89%, parents together 88%. Rare categories produce unstable pass rates and wide confidence intervals (see Fig 12), so any model needs class-imbalance care.</p></div>
+        </div>
+      </figcaption>
+    </figure>
+    
+    <figure class="fig-card" id="fig04">
+      <div class="fig-head">
+        <span class="fig-num">Fig 04</span>
+        <div class="fig-titles">
+          <h3>Where the cohort's mass sits: 11 ordinal features + age</h3>
+          <span class="script">rendered by <code>analysis/01_univariate.py</code></span>
+        </div>
+      </div>
+      <a class="fig-link" href="plots/fig04_ordinal_landscape.png" target="_blank" rel="noopener">
+        <img src="plots/fig04_ordinal_landscape.png" alt="Grid of distributions for ordinal features and age" loading="lazy">
+      </a>
+      <figcaption>
+        <p class="what"><strong>What it shows.</strong> A 12-panel overview of the ordinal scales and age. Bars show the share of students at each level; the number above each bar is the raw count.</p>
+        <div class="read-grid">
+          <div><h4>How to read it</h4><p>Read each panel on its own scale. Light-to-dark blue encodes the order of the scale, not good/bad. The median (or mean, for age) is printed in each panel.</p></div>
+          <div><h4>Why it matters</h4><p>Most variables are concentrated at one end: 85% have no past failures, 56% travel under 15 minutes, 47% study 2–5 hours, and alcohol use is overwhelmingly 'very low'. Low variance limits how much these variables can explain — and is why several effects later look small.</p></div>
+        </div>
+      </figcaption>
+    </figure>
+    
+    <figure class="fig-card" id="fig05">
+      <div class="fig-head">
+        <span class="fig-num">Fig 05</span>
+        <div class="fig-titles">
+          <h3>The two heavy-tailed count variables</h3>
+          <span class="script">rendered by <code>analysis/01_univariate.py</code></span>
+        </div>
+      </div>
+      <a class="fig-link" href="plots/fig05_heavy_tails.png" target="_blank" rel="noopener">
+        <img src="plots/fig05_heavy_tails.png" alt="Absences histogram and failures bar chart" loading="lazy">
+      </a>
+      <figcaption>
+        <p class="what"><strong>What it shows.</strong> Left: absences. Right: past failures. Both are count variables with strong right skew.</p>
+        <div class="read-grid">
+          <div><h4>How to read it</h4><p>The orange bar is the zero-absence spike. The dashed and dotted lines mark the median and mean; when the mean is far to the right of the median, the tail is pulling it.</p></div>
+          <div><h4>Why it matters</h4><p>Absences: 26% are zero, median 2, mean 3.6, max 32. Failures: 84.6% are zero, skew +3.09. Pearson correlations and t-tests are sensitive to these tails; Spearman, Mann–Whitney and binned summaries are safer.</p></div>
+        </div>
+      </figcaption>
+    </figure>
+    
+</section>
+
+<section id="bivariate">
+  <div class="sec-head"><span class="sec-num">03</span><h2>Step 2 · Bivariate analysis</h2></div>
+  <p class="sec-intro">
+    What moves the final grade, and how strongly. Eight figures cover the correlation structure, the
+    ranked associations, the grade progression, the main drivers, binary pass-rate gaps and the
+    trajectory of grades over the year.
+  </p>
+  
+    <figure class="fig-card" id="fig06">
+      <div class="fig-head">
+        <span class="fig-num">Fig 06</span>
+        <div class="fig-titles">
+          <h3>Pearson correlation matrix (clustered)</h3>
+          <span class="script">rendered by <code>analysis/02_bivariate.py</code></span>
+        </div>
+      </div>
+      <a class="fig-link" href="plots/fig06_correlation_heatmap.png" target="_blank" rel="noopener">
+        <img src="plots/fig06_correlation_heatmap.png" alt="Clustered Pearson correlation heatmap" loading="lazy">
+      </a>
+      <figcaption>
+        <p class="what"><strong>What it shows.</strong> All 29 numeric variables, ordered so related features sit next to each other. Blue is negative, red is positive; the G3 row and column are outlined.</p>
+        <div class="read-grid">
+          <div><h4>How to read it</h4><p>Colour and the printed number both give r. Blocks along the diagonal are groups of variables that move together. The highlighted bottom row is the target.</p></div>
+          <div><h4>Why it matters</h4><p>The grade block is extremely tight (G1–G2 r = 0.83 with G3 for G1; G2–G3 = 0.92), so G1/G2 cannot be used as predictors if the goal is early prediction. Parental education (Medu–Fedu = 0.65) and alcohol (Dalc–Walc = 0.62) form the other clear blocks — the seeds of the latent factors in Step 3.</p></div>
+        </div>
+      </figcaption>
+    </figure>
+    
+    <figure class="fig-card" id="fig07">
+      <div class="fig-head">
+        <span class="fig-num">Fig 07</span>
+        <div class="fig-titles">
+          <h3>Ranked association with the final grade</h3>
+          <span class="script">rendered by <code>analysis/02_bivariate.py</code></span>
+        </div>
+      </div>
+      <a class="fig-link" href="plots/fig07_g3_association_ranking.png" target="_blank" rel="noopener">
+        <img src="plots/fig07_g3_association_ranking.png" alt="Horizontal bar chart of rank correlations with G3" loading="lazy">
+      </a>
+      <figcaption>
+        <p class="what"><strong>What it shows.</strong> Spearman ρ between G3 and every background variable, sorted. G1 and G2 are deliberately excluded to avoid grade leakage.</p>
+        <div class="read-grid">
+          <div><h4>How to read it</h4><p>Bars to the right are positive associations, to the left negative. Stars mark p-values (*** p < .001, ** p < .01, * p < .05, ns = not significant). Dashed lines mark the |ρ| needed for p < .05 at this sample size.</p></div>
+          <div><h4>Why it matters</h4><p>Past failures (-0.45) is the strongest background signal, followed by higher-ed aspiration (+0.35), school (-0.28), mother's education (+0.28) and study time (+0.28). Absences are weak (-0.09) across the whole range. All effects are moderate: no single background variable determines the grade.</p></div>
+        </div>
+      </figcaption>
+    </figure>
+    
+    <figure class="fig-card" id="fig08">
+      <div class="fig-head">
+        <span class="fig-num">Fig 08</span>
+        <div class="fig-titles">
+          <h3>Grade progression: G1 and G2 against G3</h3>
+          <span class="script">rendered by <code>analysis/02_bivariate.py</code></span>
+        </div>
+      </div>
+      <a class="fig-link" href="plots/fig08_grade_progression.png" target="_blank" rel="noopener">
+        <img src="plots/fig08_grade_progression.png" alt="Hexbin plots of G1 and G2 versus G3" loading="lazy">
+      </a>
+      <figcaption>
+        <p class="what"><strong>What it shows.</strong> Hexbin scatter (darker = more students) with a linear fit. G1 → G3: r = 0.826; G2 → G3: r = 0.919.</p>
+        <div class="read-grid">
+          <div><h4>How to read it</h4><p>The dashed diagonal is y = x (no change). Points above it improved in the final period. The orange line is the least-squares fit; r² is the share of G3 variance explained.</p></div>
+          <div><h4>Why it matters</h4><p>G2 alone explains 84% of G3 variance and G1 explains 68%. The final grade is largely a continuation of earlier marks. Any honest model of G3 without G1/G2 has a much lower ceiling — and any early-warning system should focus on the first period.</p></div>
+        </div>
+      </figcaption>
+    </figure>
+    
+    <figure class="fig-card" id="fig09">
+      <div class="fig-head">
+        <span class="fig-num">Fig 09</span>
+        <div class="fig-titles">
+          <h3>Three academic drivers: failures, study time, aspiration</h3>
+          <span class="script">rendered by <code>analysis/02_bivariate.py</code></span>
+        </div>
+      </div>
+      <a class="fig-link" href="plots/fig09_academic_drivers.png" target="_blank" rel="noopener">
+        <img src="plots/fig09_academic_drivers.png" alt="Violin plots of G3 by failures, study time and aspiration" loading="lazy">
+      </a>
+      <figcaption>
+        <p class="what"><strong>What it shows.</strong> Violins of G3 for each level, with individual students as dots and medians printed inside. Effect sizes: failures ε² = 0.198, study time ε² = 0.073, aspiration ε² = 0.123.</p>
+        <div class="read-grid">
+          <div><h4>How to read it</h4><p>Violin width shows where students concentrate. The horizontal red dotted line is the pass mark. ε² is the share of grade-rank variance explained by the grouping: ~.01 small, ~.06 medium, ≥.14 large.</p></div>
+          <div><h4>Why it matters</h4><p>The median falls from 12 (no failures) to 8.5 (three failures). Study time helps but modestly. Higher-ed aspiration has a large grade gap, but it is likely partly a consequence of prior achievement rather than a pure cause — treat it as a marker, not a lever.</p></div>
+        </div>
+      </figcaption>
+    </figure>
+    
+    <figure class="fig-card" id="fig10">
+      <div class="fig-head">
+        <span class="fig-num">Fig 10</span>
+        <div class="fig-titles">
+          <h3>Parental education and the final grade</h3>
+          <span class="script">rendered by <code>analysis/02_bivariate.py</code></span>
+        </div>
+      </div>
+      <a class="fig-link" href="plots/fig10_parental_education.png" target="_blank" rel="noopener">
+        <img src="plots/fig10_parental_education.png" alt="Violin plots of G3 by parental education" loading="lazy">
+      </a>
+      <figcaption>
+        <p class="what"><strong>What it shows.</strong> G3 by mother's and father's education. Effect sizes: Medu ε² = .083, Fedu ε² = .051.</p>
+        <div class="read-grid">
+          <div><h4>How to read it</h4><p>Each violin is one education level; the printed median is the middle student. The pass mark is the dotted line.</p></div>
+          <div><h4>Why it matters</h4><p>Mother's education is the stronger of the two (ρ = 0.28 vs 0.23). The medians rise from about 11 to 13 across the scale, but the distributions overlap heavily: parental education shifts the odds, it does not sort students into pass and fail. Medu and Fedu are also correlated (r = .65), so their separate effects should not be over-interpreted.</p></div>
+        </div>
+      </figcaption>
+    </figure>
+    
+    <figure class="fig-card" id="fig11">
+      <div class="fig-head">
+        <span class="fig-num">Fig 11</span>
+        <div class="fig-titles">
+          <h3>Absence and lifestyle effects</h3>
+          <span class="script">rendered by <code>analysis/02_bivariate.py</code></span>
+        </div>
+      </div>
+      <a class="fig-link" href="plots/fig11_lifestyle_risk.png" target="_blank" rel="noopener">
+        <img src="plots/fig11_lifestyle_risk.png" alt="Four violin panels for absences, going out and alcohol" loading="lazy">
+      </a>
+      <figcaption>
+        <p class="what"><strong>What it shows.</strong> G3 by absence band, going out, workday alcohol and weekend alcohol. Effect sizes: absences ε² = 0.008, going out ε² = 0.024, workday alcohol ε² = 0.040, weekend alcohol ε² = 0.032.</p>
+        <div class="read-grid">
+          <div><h4>How to read it</h4><p>The first panel bins absences into interpretable bands; the other three use the 1–5 scale. Wider violins mean more students at that grade; printed numbers are medians.</p></div>
+          <div><h4>Why it matters</h4><p>Across the full range absences barely correlate with G3 (ρ = -0.09) and the band test is borderline (p = .053), yet the 11+ band averages 10.79 vs 11.85 for zero absences. Heavy absence is a risk flag, not a linear predictor. Alcohol effects are statistically significant but small; weekend alcohol is the strongest of the lifestyle variables.</p></div>
+        </div>
+      </figcaption>
+    </figure>
+    
+    <figure class="fig-card" id="fig12">
+      <div class="fig-head">
+        <span class="fig-num">Fig 12</span>
+        <div class="fig-titles">
+          <h3>Pass-rate gaps for every binary flag</h3>
+          <span class="script">rendered by <code>analysis/02_bivariate.py</code></span>
+        </div>
+      </div>
+      <a class="fig-link" href="plots/fig12_binary_passrate_gaps.png" target="_blank" rel="noopener">
+        <img src="plots/fig12_binary_passrate_gaps.png" alt="Dumbbell chart of pass rates by binary feature" loading="lazy">
+      </a>
+      <figcaption>
+        <p class="what"><strong>What it shows.</strong> Dumbbell chart: blue is category 0, orange is category 1, the grey bar is the gap, and whiskers are Wilson 95% confidence intervals. Overall pass rate = 84.6%.</p>
+        <div class="read-grid">
+          <div><h4>How to read it</h4><p>A long bar means the two groups pass at very different rates. If a confidence interval crosses the dashed overall line, that group is not clearly different from the cohort.</p></div>
+          <div><h4>Why it matters</h4><p>Higher-ed aspiration is the largest gap: 52% → 88% (+36 pp). School is second: GP 92% vs MS 70% (-22 pp). Urban address and internet access add about +10 pp each. Everything else is within noise or based on a small group (paid classes: n = 39).</p></div>
+        </div>
+      </figcaption>
+    </figure>
+    
+    <figure class="fig-card" id="fig13">
+      <div class="fig-head">
+        <span class="fig-num">Fig 13</span>
+        <div class="fig-titles">
+          <h3>Grade trajectories G1 → G2 → G3 by group</h3>
+          <span class="script">rendered by <code>analysis/02_bivariate.py</code></span>
+        </div>
+      </div>
+      <a class="fig-link" href="plots/fig13_grade_trajectory.png" target="_blank" rel="noopener">
+        <img src="plots/fig13_grade_trajectory.png" alt="Line chart of median grades across periods by group" loading="lazy">
+      </a>
+      <figcaption>
+        <p class="what"><strong>What it shows.</strong> Median grade at each period for groups defined by failures, study time, parental education and aspiration.</p>
+        <div class="read-grid">
+          <div><h4>How to read it</h4><p>Each line is one group; the slope shows whether the gap widens or narrows over the year. The dotted line is the pass mark. Note that the y-axis starts at 5, so vertical differences look larger than they are.</p></div>
+          <div><h4>Why it matters</h4><p>Gaps are already present in G1 and mostly persist to G3. Students with three failures start around 8 and end around 8.5; students with none start and end around 12. The final period amplifies existing differences rather than creating them — supporting early intervention.</p></div>
+        </div>
+      </figcaption>
+    </figure>
+    
+</section>
+
+<section id="multivariate">
+  <div class="sec-head"><span class="sec-num">04</span><h2>Step 3 · Multivariate analysis</h2></div>
+  <p class="sec-intro">
+    PCA, exploratory factor analysis and KMeans clustering on the 26 descriptive features. G1, G2 and
+    G3 are excluded from every reduction and clustering, so the grade differences are external
+    validation rather than circular evidence.
+  </p>
+  
+    <figure class="fig-card" id="fig14">
+      <div class="fig-head">
+        <span class="fig-num">Fig 14</span>
+        <div class="fig-titles">
+          <h3>PCA scree and parallel analysis</h3>
+          <span class="script">rendered by <code>analysis/03_multivariate.py</code></span>
+        </div>
+      </div>
+      <a class="fig-link" href="plots/fig14_scree_plot.png" target="_blank" rel="noopener">
+        <img src="plots/fig14_scree_plot.png" alt="Scree plot with parallel analysis and cumulative variance" loading="lazy">
+      </a>
+      <figcaption>
+        <p class="what"><strong>What it shows.</strong> Left: variance explained by each principal component (blue = retained). Right: cumulative variance. Parallel analysis retains 8 components, explaining 50.2%.</p>
+        <div class="read-grid">
+          <div><h4>How to read it</h4><p>The dashed line is the variance expected from random data of the same shape (95th percentile). Retain components whose bar clears that line. Kaiser's rule (eigenvalue > 1) would retain 10 — parallel analysis is stricter.</p></div>
+          <div><h4>Why it matters</h4><p>The first two components explain only 19.7%, and eight are needed to reach 50%. This is a broad, diffuse structure typical of survey data with many weakly related items. There is no single 'student quality' dimension; factor scores should be treated as summaries, not measurements.</p></div>
+        </div>
+      </figcaption>
+    </figure>
+    
+    <figure class="fig-card" id="fig15">
+      <div class="fig-head">
+        <span class="fig-num">Fig 15</span>
+        <div class="fig-titles">
+          <h3>PCA biplot: the two latent axes</h3>
+          <span class="script">rendered by <code>analysis/03_multivariate.py</code></span>
+        </div>
+      </div>
+      <a class="fig-link" href="plots/fig15_pca_biplot.png" target="_blank" rel="noopener">
+        <img src="plots/fig15_pca_biplot.png" alt="PCA biplot coloured by outcome and by G3" loading="lazy">
+      </a>
+      <figcaption>
+        <p class="what"><strong>What it shows.</strong> Left: students coloured by pass/fail with 95% covariance ellipses and four axis-defining arrows. Right: the same scores coloured by G3. PC1 = 10.7% of variance; PC2 = 9.0%.</p>
+        <div class="read-grid">
+          <div><h4>How to read it</h4><p>Points near an arrow's direction score high on that variable. PC1 runs from low parental education and MS school (left) to high education, higher-ed aspiration and GP school (right). PC2 runs from low alcohol (bottom) to high weekend/workday alcohol (top).</p></div>
+          <div><h4>Why it matters</h4><p>PC1 correlates with G3 at r = +0.47; PC2 barely correlates (-0.02). The SES/engagement axis carries the academic signal. The pass and fail ellipses overlap heavily: background characteristics shift the odds but do not separate the outcomes cleanly.</p></div>
+        </div>
+      </figcaption>
+    </figure>
+    
+    <figure class="fig-card" id="fig16">
+      <div class="fig-head">
+        <span class="fig-num">Fig 16</span>
+        <div class="fig-titles">
+          <h3>EFA varimax loadings: four interpretable factors</h3>
+          <span class="script">rendered by <code>analysis/03_multivariate.py</code></span>
+        </div>
+      </div>
+      <a class="fig-link" href="plots/fig16_factor_loadings.png" target="_blank" rel="noopener">
+        <img src="plots/fig16_factor_loadings.png" alt="Heatmap of EFA varimax loadings" loading="lazy">
+      </a>
+      <figcaption>
+        <p class="what"><strong>What it shows.</strong> Loadings of the 26 descriptive features on four rotated factors. KMO = 0.64; the factors explain 20.6% of total variance.</p>
+        <div class="read-grid">
+          <div><h4>How to read it</h4><p>Rows are grouped by their dominant factor; the printed value is the loading. Loadings above about |.4| define the factor; values near zero mean the feature is unrelated to that factor.</p></div>
+          <div><h4>Why it matters</h4><p>F1 = risk behaviour (weekend alcohol .87, workday alcohol .69); F2 = socioeconomic advantage (mother's education .84, father's education .76); F3 = rural/MS school context (address −.62, school .52, travel time .42); F4 = academic risk history (failures .51, age .48, aspiration −.47). These are the four themes the questionnaire was implicitly measuring.</p></div>
+        </div>
+      </figcaption>
+    </figure>
+    
+    <figure class="fig-card" id="fig17">
+      <div class="fig-head">
+        <span class="fig-num">Fig 17</span>
+        <div class="fig-titles">
+          <h3>Factor scores across final-grade bands</h3>
+          <span class="script">rendered by <code>analysis/03_multivariate.py</code></span>
+        </div>
+      </div>
+      <a class="fig-link" href="plots/fig17_factor_scores_by_grade.png" target="_blank" rel="noopener">
+        <img src="plots/fig17_factor_scores_by_grade.png" alt="Four panels of factor scores across grade bands" loading="lazy">
+      </a>
+      <figcaption>
+        <p class="what"><strong>What it shows.</strong> Mean factor score (±95% CI) for each grade band, with individual students faintly behind.</p>
+        <div class="read-grid">
+          <div><h4>How to read it</h4><p>A rising line means the factor is higher in better-performing bands. ε² summarises how much of the rank variance between bands the factor explains.</p></div>
+          <div><h4>Why it matters</h4><p>The strongest gradients are F4 academic risk history (ε² = 0.094) and F2 socioeconomic advantage (ε² = 0.084). F1 risk behaviour is weakest at band level (ε² = 0.035) even though it dominates one cluster — a reminder that a dimension can separate a subgroup without ordering the whole cohort.</p></div>
+        </div>
+      </figcaption>
+    </figure>
+    
+    <figure class="fig-card" id="fig18">
+      <div class="fig-head">
+        <span class="fig-num">Fig 18</span>
+        <div class="fig-titles">
+          <h3>Student segments: profiles and final grade</h3>
+          <span class="script">rendered by <code>analysis/03_multivariate.py</code></span>
+        </div>
+      </div>
+      <a class="fig-link" href="plots/fig18_cluster_profiles.png" target="_blank" rel="noopener">
+        <img src="plots/fig18_cluster_profiles.png" alt="Cluster profile heatmap and G3 violins by cluster" loading="lazy">
+      </a>
+      <figcaption>
+        <p class="what"><strong>What it shows.</strong> Left: mean z-scores of the 15 most distinguishing features for the three KMeans segments (k = 3). Right: G3 by segment. Kruskal–Wallis ε² = 0.196.</p>
+        <div class="read-grid">
+          <div><h4>How to read it</h4><p>In the heatmap, red means above the cohort mean, blue below. In the violins, width is density and the printed number is the median. Clusters were built from background features only — G3 was not used.</p></div>
+          <div><h4>Why it matters</h4><p>C0 (n = 140, mean G3 = 9.83, pass 68%): high alcohol, male-dominated, more failures, lower study time and aspiration. C1 (213, G3 = 11.43, pass 79%): low risk but the lowest parental education, more rural/MS. C2 (296, G3 = 13.23, pass 96%): low risk and higher SES. Low risk alone does not compensate for low SES — C1 sits between the other two.</p></div>
+        </div>
+      </figcaption>
+    </figure>
+    
+    <figure class="fig-card" id="fig19">
+      <div class="fig-head">
+        <span class="fig-num">Fig 19</span>
+        <div class="fig-titles">
+          <h3>t-SNE: how separable are the clusters?</h3>
+          <span class="script">rendered by <code>analysis/03_multivariate.py</code></span>
+        </div>
+      </div>
+      <a class="fig-link" href="plots/fig19_tsne_clusters.png" target="_blank" rel="noopener">
+        <img src="plots/fig19_tsne_clusters.png" alt="t-SNE scatter coloured by cluster and grade band" loading="lazy">
+      </a>
+      <figcaption>
+        <p class="what"><strong>What it shows.</strong> Two-dimensional t-SNE embedding of the 8 retained PCA scores. Left: coloured by KMeans cluster. Right: coloured by grade band. Silhouette at k = 3 is 0.14 (best k = 2 at 0.15).</p>
+        <div class="read-grid">
+          <div><h4>How to read it</h4><p>t-SNE preserves local neighbourhoods, not distances. Nearby points are similar; the size of the gaps is not meaningful. Silhouette below ~.25 means weak, overlapping structure.</p></div>
+          <div><h4>Why it matters</h4><p>The clusters overlap substantially, and the grade bands are thoroughly mixed. The segments are soft descriptions, not a taxonomy: use them to prioritise, not to label individual students. The sharp G3 differences in Fig 18 are real averages across overlapping groups.</p></div>
+        </div>
+      </figcaption>
+    </figure>
+    
+
+  <h3 style="margin-top:34px">Cluster summary</h3>
+  <table>
+    <thead><tr><th>Segment</th><th>n</th><th>Mean G3</th><th>Median</th><th>Pass rate</th></tr></thead>
+    <tbody><tr><td><strong>C0 · High-risk, lower-SES</strong></td><td class='num'>140</td><td class='num'>9.8</td><td class='num'>10</td><td class='num'>68%</td></tr><tr><td><strong>C1 · Low-risk, lower-SES</strong></td><td class='num'>213</td><td class='num'>11.4</td><td class='num'>11</td><td class='num'>79%</td></tr><tr><td><strong>C2 · Low-risk, higher-SES</strong></td><td class='num'>296</td><td class='num'>13.2</td><td class='num'>13</td><td class='num'>96%</td></tr></tbody>
+  </table>
+
+  <div class="two-col" style="margin-top:26px">
+    <div>
+      <h3>PCA variance, first eight components</h3>
+      <table>
+        <thead><tr><th>Component</th><th>Eigenvalue</th><th>Variance</th><th>Cumulative</th></tr></thead>
+        <tbody><tr><td class='num'>PC1</td><td class='num'>2.78</td><td class='num'>10.67%</td><td class='num'>10.67%</td></tr><tr><td class='num'>PC2</td><td class='num'>2.35</td><td class='num'>9.01%</td><td class='num'>19.67%</td></tr><tr><td class='num'>PC3</td><td class='num'>1.60</td><td class='num'>6.14%</td><td class='num'>25.81%</td></tr><tr><td class='num'>PC4</td><td class='num'>1.41</td><td class='num'>5.40%</td><td class='num'>31.22%</td></tr><tr><td class='num'>PC5</td><td class='num'>1.29</td><td class='num'>4.97%</td><td class='num'>36.18%</td></tr><tr><td class='num'>PC6</td><td class='num'>1.26</td><td class='num'>4.85%</td><td class='num'>41.03%</td></tr><tr><td class='num'>PC7</td><td class='num'>1.22</td><td class='num'>4.67%</td><td class='num'>45.70%</td></tr><tr><td class='num'>PC8</td><td class='num'>1.18</td><td class='num'>4.53%</td><td class='num'>50.24%</td></tr></tbody>
+      </table>
+      <p class="note">Parallel analysis retains 8 components (50.2%). Kaiser would retain 10.</p>
+    </div>
+    <div>
+      <h3>FAMD cross-check (no figure)</h3>
+      <table>
+        <thead><tr><th>Dimension</th><th>Inertia</th><th>Top contributions</th></tr></thead>
+        <tbody><tr><td><strong>Dim 1</strong></td><td class='num'>8.66%</td><td>Medu (16.5%), Fedu (13.0%), school (7.7%)</td></tr><tr><td><strong>Dim 2</strong></td><td class='num'>6.41%</td><td>Walc (22.6%), Dalc (18.8%), sex (11.8%)</td></tr></tbody>
+      </table>
+      <p class="note">FAMD mixes the nominal job/reason/guardian variables with the numeric features. It reproduces the same two axes, so a separate figure would repeat Fig 15.</p>
+    </div>
+  </div>
+</section>
+
+<section id="storytelling">
+  <div class="sec-head"><span class="sec-num">05</span><h2>Step 4 · Storytelling</h2></div>
+  <p class="sec-intro">
+    One high-impact chart for the presentation. The usual facet grids are not repeated here: the
+    multi-panel driver figures already compare the same groups more compactly.
+  </p>
+  
+    <figure class="fig-card" id="fig20">
+      <div class="fig-head">
+        <span class="fig-num">Fig 20</span>
+        <div class="fig-titles">
+          <h3>Parallel coordinates: 300 individual profiles</h3>
+          <span class="script">rendered by <code>analysis/04_storytelling.py</code></span>
+        </div>
+      </div>
+      <a class="fig-link" href="plots/fig20_parallel_coordinates.png" target="_blank" rel="noopener">
+        <img src="plots/fig20_parallel_coordinates.png" alt="Parallel coordinates plot of student profiles by grade band" loading="lazy">
+      </a>
+      <figcaption>
+        <p class="what"><strong>What it shows.</strong> Each thin line is one student across 11 standardized metrics; the thick lines are median profiles per final-grade band.</p>
+        <div class="read-grid">
+          <div><h4>How to read it</h4><p>Follow a line from left to right to see a student's relative position on each metric. All axes are z-scores, so 0 is the cohort average. For failures, absences and alcohol, higher is worse; for grades, higher is better.</p></div>
+          <div><h4>Why it matters</h4><p>The grade-band lines separate strongly at G1–G3 and modestly at failures, alcohol and study time. Background characteristics overlap far more than final grades. The picture is the whole project in one chart: grades are stratified early, and the background differences that accompany them are real but smaller.</p></div>
+        </div>
+      </figcaption>
+    </figure>
+    
+</section>
+
+<section id="dropped">
+  <div class="sec-head"><span class="sec-num">06</span><h2>What was left out, and why</h2></div>
+  <p class="sec-intro">
+    The original pipeline produced about fifty PNGs. Most were variations on the same analysis. These
+    were reviewed, found redundant or low-information, and dropped — no information from them is used
+    in the report except where noted.
+  </p>
+  <table>
+    <thead><tr><th>Dropped view</th><th>Reason</th></tr></thead>
+    <tbody>
+<tr><td>Spearman correlation heatmap</td><td>Nearly identical to Pearson here (G2–G3 .94 vs .92); the ranked ρ chart already reports the same information.</td></tr>
+<tr><td>Separate age and skewness plots</td><td>Age is now a panel in Fig 04; the two heavy tails are shown in Fig 05 and skew is reported in the text.</td></tr>
+<tr><td>Nominal job grid and parent-job panels</td><td>Mjob/Fjob effects are weak once education is in the model; they are mentioned in the text instead of spending two figures.</td></tr>
+<tr><td>Pairplot of core predictors</td><td>Duplicates the correlation matrix (Fig 06) and the G1/G2→G3 progression (Fig 08).</td></tr>
+<tr><td>FAMD biplot and contributions</td><td>FAMD repeats the two PCA axes; the numbers are kept in the cross-check table and no figure is needed.</td></tr>
+<tr><td>Silhouette profile, dendrogram, k-selection</td><td>All three support the same conclusion — the clusters are soft. One silhouette number and the t-SNE carry it.</td></tr>
+<tr><td>PCA grade-gradient plot</td><td>Merged into the right panel of the biplot (Fig 15).</td></tr>
+<tr><td>Facet grids (absences / failures)</td><td>Folded into the multi-panel driver figures (Figs 09–11), which compare the same groups without four near-identical scatter panels.</td></tr>
+<tr><td>Key-numbers panel</td><td>Replaced by the HTML stat tiles at the top of this report — a stat tile is not a chart.</td></tr>
+</tbody>
+  </table>
+  <div class="callout">
+    <h3>What survived review</h3>
+    <p>
+      All 20 figures above are retained because each answers a distinct question: what the target
+      looks like, which variables move it, what the latent structure is, whether students cluster, and
+      how an individual profile compares with the cohort. The old <code>step*_*.png</code> files are
+      still in the project root for comparison; the new, reproducible set is in <code>plots/</code>.
+    </p>
+  </div>
+</section>
+
+<section id="methods">
+  <div class="sec-head"><span class="sec-num">07</span><h2>Methods, assumptions and limitations</h2></div>
+  <div class="two-col">
+    <div class="callout">
+      <h3>Pipeline</h3>
+      <ul class="clean">
+        <li><strong>Data:</strong> <code>student_cleaned.csv</code>, 649 × 46. KNN-imputed, binary features 0/1, nominal features one-hot encoded in Step 0.</li>
+        <li><strong>Univariate:</strong> histograms, KDE, grade bands, Wilson intervals.</li>
+        <li><strong>Bivariate:</strong> Pearson/Spearman, hexbin regression, Kruskal–Wallis ε², Cramér-style pass-rate gaps.</li>
+        <li><strong>Multivariate:</strong> PCA (parallel analysis), EFA (varimax, 4 factors), FAMD (cross-check), KMeans (k = 3) on 8 PCs, t-SNE.</li>
+        <li><strong>Software:</strong> Python 3.12, pandas 3.1, numpy 2.5, matplotlib 3.11, seaborn 0.13, scikit-learn 1.9, scipy 1.18, prince 0.23.</li>
+      </ul>
+    </div>
+    <div class="callout warn">
+      <h3>Limitations</h3>
+      <ul class="clean">
+        <li><strong>Pass mark:</strong> G3 ≥ 10 is a convention, not a documented fact.</li>
+        <li><strong>Observational data:</strong> associations are not causal. Aspiration, study time and alcohol may be consequences as well as causes.</li>
+        <li><strong>Factorability:</strong> KMO = 0.64 is mediocre; the first eight PCs explain 50% of variance; the four factors explain 20.6%.</li>
+        <li><strong>Clusters:</strong> silhouette 0.14 at k = 3 (best k = 2 at 0.15); boundaries are soft.</li>
+        <li><strong>Grade leakage:</strong> G1/G2 are excluded from the multivariate models. A predictive model must choose deliberately between early prediction (no G1/G2) and sequential tracking (with them).</li>
+        <li><strong>Multiple testing:</strong> the association scan is exploratory; individual p-values should not be read as confirmatory.</li>
+        <li><strong>Imputation:</strong> the sensitivity of the results to KNN imputation was not tested.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="reproduce">
+  <div class="sec-head"><span class="sec-num">08</span><h2>Reproduce it</h2></div>
+  <p class="sec-intro">
+    Every figure is regenerated from the cleaned CSV. The scripts are in <code>analysis/</code>, the
+    PNGs and numeric summaries are in <code>plots/</code>, and this report is built by the last script.
+  </p>
+  <table>
+    <thead><tr><th>Script</th><th>Produces</th></tr></thead>
+    <tbody>
+      <tr><td><code>analysis/vmm.py</code></td><td>Shared palette, data loading, statistical helpers.</td></tr>
+      <tr><td><code>analysis/01_univariate.py</code></td><td>Figs 01–05 + <code>results_step1.json</code></td></tr>
+      <tr><td><code>analysis/02_bivariate.py</code></td><td>Figs 06–13 + <code>results_step2.json</code></td></tr>
+      <tr><td><code>analysis/03_multivariate.py</code></td><td>Figs 14–19 + <code>results_step3.json</code> (includes FAMD numbers)</td></tr>
+      <tr><td><code>analysis/04_storytelling.py</code></td><td>Fig 20 + <code>results_step4.json</code></td></tr>
+      <tr><td><code>analysis/05_build_report.py</code></td><td>This <code>report.html</code></td></tr>
+      <tr><td><code>analysis/run_all.py</code></td><td>Runs all of the above in order.</td></tr>
+    </tbody>
+  </table>
+  <div class="callout">
+    <h3>Commands</h3>
+    <p style="font-family:ui-monospace,Consolas,monospace;font-size:14px;line-height:1.9">
+      cd klarus_projekt<br>
+      python analysis/run_all.py
+    </p>
+  </div>
+  <p class="note">
+    Open this file from the project root so the relative <code>plots/…</code> image paths resolve.
+    Re-running a script overwrites only its own figures; the raw and cleaned CSVs are never modified.
+  </p>
+</section>
+
+<footer>
+  <p>
+    VMM project · Student Performance (UCI) · 649 students · report generated 2026-11-05.
+    Charts rendered with matplotlib/seaborn from <code>student_cleaned.csv</code>; statistical results
+    written to <code>plots/results_step*.json</code>.
+  </p>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "n_sampled": 300,
+  "band_counts": {
+    "Fail": 100,
+    "Sufficient": 201,
+    "Good": 154,
+    "Very good": 112,
+    "Excellent": 82
+  }
+}
