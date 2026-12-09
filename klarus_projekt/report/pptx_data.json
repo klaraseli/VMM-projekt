@@ -1,0 +1,1294 @@
+{
+ "n_raw": 649,
+ "n": 634,
+ "n_all": 649,
+ "n_zero": 15,
+ "n_zero_ms": 14,
+ "n_vars": 33,
+ "missing": [
+  {
+   "lab": "pohlaví",
+   "chybi": 98,
+   "nevalidni": 0
+  },
+  {
+   "lab": "internet doma",
+   "chybi": 168,
+   "nevalidni": 0
+  },
+  {
+   "lab": "věk",
+   "chybi": 0,
+   "nevalidni": 56
+  },
+  {
+   "lab": "absence",
+   "chybi": 0,
+   "nevalidni": 218
+  },
+  {
+   "lab": "povolání rodičů, důvod, zástupce",
+   "chybi": 49,
+   "nevalidni": 0
+  }
+ ],
+ "grade_hist": {
+  "G1": [
+   1,
+   0,
+   0,
+   0,
+   2,
+   5,
+   9,
+   33,
+   42,
+   65,
+   95,
+   91,
+   82,
+   72,
+   71,
+   35,
+   22,
+   16,
+   7,
+   1,
+   0
+  ],
+  "G2": [
+   7,
+   0,
+   0,
+   0,
+   0,
+   3,
+   7,
+   16,
+   40,
+   72,
+   83,
+   103,
+   86,
+   80,
+   54,
+   38,
+   25,
+   20,
+   14,
+   1,
+   0
+  ],
+  "G3": [
+   15,
+   1,
+   0,
+   0,
+   0,
+   1,
+   3,
+   10,
+   35,
+   35,
+   97,
+   104,
+   72,
+   82,
+   63,
+   49,
+   36,
+   29,
+   15,
+   2,
+   0
+  ]
+ },
+ "grade_mean": {
+  "G1": 11.501577287066246,
+  "G2": 11.753943217665615,
+  "G3": 12.18769716088328
+ },
+ "rho": [
+  {
+   "lab": "dřívější neúspěchy",
+   "typ": "ordinální",
+   "rho": -0.4308018876705848,
+   "p_holm": 1.2750394640681126e-28
+  },
+  {
+   "lab": "škola (MS)",
+   "typ": "binární",
+   "rho": -0.24966882706083113,
+   "p_holm": 4.016581367646243e-09
+  },
+  {
+   "lab": "alkohol – všední dny",
+   "typ": "ordinální",
+   "rho": -0.20355141362961096,
+   "p_holm": 4.697073743855046e-06
+  },
+  {
+   "lab": "absence",
+   "typ": "numerická",
+   "rho": -0.17353988413113855,
+   "p_holm": 0.005645403467275742
+  },
+  {
+   "lab": "alkohol – víkend",
+   "typ": "ordinální",
+   "rho": -0.1659642621327687,
+   "p_holm": 0.0005076173426260302
+  },
+  {
+   "lab": "pohlaví (muž)",
+   "typ": "binární",
+   "rho": -0.1545910688902769,
+   "p_holm": 0.005291384655001444
+  },
+  {
+   "lab": "doba cesty do školy",
+   "typ": "ordinální",
+   "rho": -0.13640399590334323,
+   "p_holm": 0.008600932153584408
+  },
+  {
+   "lab": "volný čas",
+   "typ": "ordinální",
+   "rho": -0.12304687108527898,
+   "p_holm": 0.024825936943080235
+  },
+  {
+   "lab": "chození ven",
+   "typ": "ordinální",
+   "rho": -0.11428139807372413,
+   "p_holm": 0.0475248445926556
+  },
+  {
+   "lab": "zdraví",
+   "typ": "ordinální",
+   "rho": -0.1030541602925354,
+   "p_holm": 0.10355658884859012
+  },
+  {
+   "lab": "podpora školy",
+   "typ": "binární",
+   "rho": -0.09652288782918152,
+   "p_holm": 0.15046116580695654
+  },
+  {
+   "lab": "placené doučování",
+   "typ": "binární",
+   "rho": -0.058291633414616864,
+   "p_holm": 0.9983545755099621
+  },
+  {
+   "lab": "romantický vztah",
+   "typ": "binární",
+   "rho": -0.05527364774063102,
+   "p_holm": 0.9983545755099621
+  },
+  {
+   "lab": "rodiče žijí spolu",
+   "typ": "binární",
+   "rho": -0.0066707292652168695,
+   "p_holm": 1.0
+  },
+  {
+   "lab": "věk",
+   "typ": "numerická",
+   "rho": -0.006652071147901358,
+   "p_holm": 1.0
+  },
+  {
+   "lab": "rodina > 3 členové",
+   "typ": "binární",
+   "rho": -0.004981774813019628,
+   "p_holm": 1.0
+  },
+  {
+   "lab": "podpora rodiny",
+   "typ": "binární",
+   "rho": 0.0007245993182489772,
+   "p_holm": 1.0
+  },
+  {
+   "lab": "vztahy v rodině",
+   "typ": "ordinální",
+   "rho": 0.054913554834485595,
+   "p_holm": 0.9983545755099621
+  },
+  {
+   "lab": "mateřská škola",
+   "typ": "binární",
+   "rho": 0.06159556162846673,
+   "p_holm": 0.9703858876946614
+  },
+  {
+   "lab": "mimoškolní aktivity",
+   "typ": "binární",
+   "rho": 0.08999839706367178,
+   "p_holm": 0.2109356004095381
+  },
+  {
+   "lab": "bydliště (město)",
+   "typ": "binární",
+   "rho": 0.1457166137474236,
+   "p_holm": 0.004173950890754199
+  },
+  {
+   "lab": "internet doma",
+   "typ": "binární",
+   "rho": 0.14757870700145032,
+   "p_holm": 0.018458796599090322
+  },
+  {
+   "lab": "vzdělání otce",
+   "typ": "ordinální",
+   "rho": 0.22045973830984264,
+   "p_holm": 4.267633384845179e-07
+  },
+  {
+   "lab": "čas na studium",
+   "typ": "ordinální",
+   "rho": 0.26363502716027415,
+   "p_holm": 3.5259178394179747e-10
+  },
+  {
+   "lab": "vzdělání matky",
+   "typ": "ordinální",
+   "rho": 0.2886400067669779,
+   "p_holm": 2.9914329746965067e-12
+  },
+  {
+   "lab": "chce na VŠ",
+   "typ": "binární",
+   "rho": 0.3470581095369116,
+   "p_holm": 5.501918765941605e-18
+  }
+ ],
+ "n_sig_rho": 15,
+ "hotelling_p": 1.897093699191089e-09,
+ "eig": [
+  2.7910613391485373,
+  2.3419726191241352,
+  1.5620817510998193,
+  1.371802261476434,
+  1.2954150070280916,
+  1.2704901718202881,
+  1.2181346544639473,
+  1.1721493599424784,
+  1.0596974149486436,
+  1.024533443759249,
+  0.9686463807924014,
+  0.9508688083006499,
+  0.8877741146498499,
+  0.8690667732040687,
+  0.8562584468119295,
+  0.8046294912527743,
+  0.7356821709924756,
+  0.7176514832398784,
+  0.6780992888844503,
+  0.6458213136183001,
+  0.601332542065542,
+  0.5531100122119632,
+  0.5144742335050263,
+  0.492831977615681,
+  0.35510481135955674,
+  0.3014335854739541
+ ],
+ "pa95": [
+  1.43543581801418,
+  1.3659436543987393,
+  1.3159236149307383,
+  1.2748735568688372,
+  1.2379722911983282,
+  1.2159728397450715,
+  1.1770401740400478,
+  1.1506761518557609,
+  1.1217256336439816,
+  1.091446552356156,
+  1.0685787041339352,
+  1.0432545203040717,
+  1.0203241140953454,
+  0.9994846992685755,
+  0.9787687811101883,
+  0.9495780627508894,
+  0.9296327303631563,
+  0.9066686572167173,
+  0.8817966063088406,
+  0.8571440713313765,
+  0.8372688066338891,
+  0.8087649093140078,
+  0.7859691939627693,
+  0.7630080082278212,
+  0.7381668786823096,
+  0.706714808280705
+ ],
+ "var_r": [
+  0.10718310701483064,
+  0.08993707817899962,
+  0.05998749405669568,
+  0.052680328637947686,
+  0.04974688423338885,
+  0.048789713840200706,
+  0.04677914282876839,
+  0.045013202870850186,
+  0.040694792277273975,
+  0.039344415761289164,
+  0.03719822536170891,
+  0.036515526121774396,
+  0.03409254630159433,
+  0.03337414181795878,
+  0.032882272936715085,
+  0.030899603551724414,
+  0.028251869550973342,
+  0.027559450109010383,
+  0.026040555837212504,
+  0.024801008132313528,
+  0.023092538062016783,
+  0.021240683176090562,
+  0.01975698135067305,
+  0.018925869473447984,
+  0.01363683286482119,
+  0.011575735651719939
+ ],
+ "n_pa": 8,
+ "n_kaiser": 10,
+ "kmo": 0.6423948044846911,
+ "bartlett_p": 6.59509296483257e-264,
+ "k_fa": 4,
+ "fa_desc": [
+  "F1: alkohol – víkend (0,85), alkohol – všední dny (0,70), chození ven (0,41), pohlaví (muž) (0,34)",
+  "F2: vzdělání matky (0,82), vzdělání otce (0,77)",
+  "F3: bydliště (město) (0,62), škola (MS) (−0,51), doba cesty do školy (−0,44)",
+  "F4: chce na VŠ (0,52), dřívější neúspěchy (−0,51), věk (−0,45)"
+ ],
+ "k": 3,
+ "sil": 0.07129492762103368,
+ "p_sil": 0.1935483870967742,
+ "cl_sizes": [
+  133,
+  197,
+  319
+ ],
+ "cl_names": [
+  "S1: alkohol – víkend ↑, alkohol – všední dny ↑, pohlaví (muž) ↑",
+  "S2: vzdělání matky ↓, vzdělání otce ↓, škola (MS) ↑",
+  "S3: vzdělání matky ↑, škola (MS) ↓, vzdělání otce ↑"
+ ],
+ "cl_g3_mean": [
+  10.380952380952381,
+  11.66842105263158,
+  13.213836477987421
+ ],
+ "cl_zero": [
+  7,
+  7,
+  1
+ ],
+ "p_tsne": 0.001,
+ "zero_profile": [
+  {
+   "lab": "škola MS",
+   "s0": 0.9333333333333333,
+   "s1": 0.334384858044164,
+   "k0": 14,
+   "n0": 15,
+   "p_holm": 1.824047878920961e-05
+  },
+  {
+   "lab": "aspoň 1 dřívější neúspěch",
+   "s0": 0.6,
+   "s1": 0.14353312302839116,
+   "k0": 9,
+   "n0": 15,
+   "p_holm": 0.000393295167178366
+  },
+  {
+   "lab": "nechce na VŠ",
+   "s0": 0.3333333333333333,
+   "s1": 0.10094637223974763,
+   "k0": 5,
+   "n0": 15,
+   "p_holm": 0.04541039961204143
+  },
+  {
+   "lab": "věk 18 a více let",
+   "s0": 0.6923076923076923,
+   "s1": 0.25689655172413794,
+   "k0": 9,
+   "n0": 13,
+   "p_holm": 0.005761860994240535
+  },
+  {
+   "lab": "studium méně než 2 h týdně",
+   "s0": 0.5333333333333333,
+   "s1": 0.3217665615141956,
+   "k0": 8,
+   "n0": 15,
+   "p_holm": 0.19557805093033043
+  },
+  {
+   "lab": "muž",
+   "s0": 0.6363636363636364,
+   "s1": 0.4074074074074074,
+   "k0": 7,
+   "n0": 11,
+   "p_holm": 0.21389858784473262
+  }
+ ],
+ "zero_g1": [
+  4,
+  11
+ ],
+ "zero_g2_zero": 7,
+ "sens": {
+  "n_sig": [
+   15,
+   13
+  ],
+  "ok": true,
+  "rho": [
+   {
+    "lab": "dřívější neúspěchy",
+    "a": -0.4308018876705848,
+    "b": -0.4483603000808326
+   },
+   {
+    "lab": "chce na VŠ",
+    "a": 0.3470581095369116,
+    "b": 0.3532177035363762
+   },
+   {
+    "lab": "vzdělání matky",
+    "a": 0.2886400067669779,
+    "b": 0.2839252622852535
+   },
+   {
+    "lab": "čas na studium",
+    "a": 0.26363502716027415,
+    "b": 0.2747118483356099
+   },
+   {
+    "lab": "škola (MS)",
+    "a": -0.24966882706083113,
+    "b": -0.28531729437816267
+   },
+   {
+    "lab": "vzdělání otce",
+    "a": 0.22045973830984264,
+    "b": 0.23463307676884482
+   }
+  ],
+  "r2_g": [
+   0.8804871733412702,
+   0.8477615336889917
+  ],
+  "nog": {
+   "model": "Ridge",
+   "r2": [
+    0.3022890854761991,
+    0.27404021497303765
+   ],
+   "rmse": [
+    2.19343716631321,
+    2.726182516659117
+   ],
+   "pred0": 9.907479072173269,
+   "rmse_zero": 10.059908268295407,
+   "rmse_pos": 2.2813039146578697
+  }
+ },
+ "g_match_n": 278,
+ "g_match_share": 0.4384858044164038,
+ "g_ols": {
+  "r2": 0.8804871733412702,
+  "b0": 0.7634018813070387,
+  "b1": 0.19594905101599036,
+  "b2": 0.7802123895924246,
+  "F_restr": 112.55382757100321,
+  "p_restr": 2.222740111928923e-58
+ },
+ "g_diff_mean": 0.5599369085173501,
+ "models": [
+  {
+   "varianta": "s G1 a G2",
+   "model": "Průměr (baseline)",
+   "cv_rmse": 2.6437208443201388,
+   "cv_rmse_sd": 0.17222857454446247,
+   "cv_r2": -0.010888889135602469,
+   "cv_r2_sd": 0.01459656928806147,
+   "test_rmse": 2.863057835585665,
+   "test_mae": 2.419838792340306,
+   "test_r2": -0.00017421127828343153
+  },
+  {
+   "varianta": "s G1 a G2",
+   "model": "Lineární regrese",
+   "cv_rmse": 0.9643942583962738,
+   "cv_rmse_sd": 0.17806868956025268,
+   "cv_r2": 0.8621213434096933,
+   "cv_r2_sd": 0.04489773529423446,
+   "test_rmse": 0.9391276137861678,
+   "test_mae": 0.75550821056771,
+   "test_r2": 0.8923870266084434
+  },
+  {
+   "varianta": "s G1 a G2",
+   "model": "Ridge",
+   "cv_rmse": 0.9592929927359496,
+   "cv_rmse_sd": 0.17992581710716796,
+   "cv_r2": 0.8635516983910511,
+   "cv_r2_sd": 0.045127677954226945,
+   "test_rmse": 0.9400043084644987,
+   "test_mae": 0.7562836996748739,
+   "test_r2": 0.8921860150406971
+  },
+  {
+   "varianta": "s G1 a G2",
+   "model": "Lasso",
+   "cv_rmse": 0.9271722399118612,
+   "cv_rmse_sd": 0.18947450451176676,
+   "cv_r2": 0.8723299213299058,
+   "cv_r2_sd": 0.045667129531085295,
+   "test_rmse": 0.9239997463913732,
+   "test_mae": 0.726612396679513,
+   "test_r2": 0.8958260542194232
+  },
+  {
+   "varianta": "s G1 a G2",
+   "model": "Random Forest",
+   "cv_rmse": 0.9642433413021777,
+   "cv_rmse_sd": 0.19997482095206356,
+   "cv_r2": 0.8614150811474462,
+   "cv_r2_sd": 0.05057734331913773,
+   "test_rmse": 0.9093492293972232,
+   "test_mae": 0.7076825484955407,
+   "test_r2": 0.8991033338669556
+  },
+  {
+   "varianta": "bez G1 a G2",
+   "model": "Průměr (baseline)",
+   "cv_rmse": 2.6437208443201388,
+   "cv_rmse_sd": 0.17222857454446247,
+   "cv_r2": -0.010888889135602469,
+   "cv_r2_sd": 0.01459656928806147,
+   "test_rmse": 2.863057835585665,
+   "test_mae": 2.419838792340306,
+   "test_r2": -0.00017421127828343153
+  },
+  {
+   "varianta": "bez G1 a G2",
+   "model": "Lineární regrese",
+   "cv_rmse": 2.2421441427996216,
+   "cv_rmse_sd": 0.141746727597225,
+   "cv_r2": 0.26978571395450784,
+   "cv_r2_sd": 0.06826317143718712,
+   "test_rmse": 2.5202280202605274,
+   "test_mae": 2.01709621177335,
+   "test_r2": 0.22501181467258402
+  },
+  {
+   "varianta": "bez G1 a G2",
+   "model": "Ridge",
+   "cv_rmse": 2.19343716631321,
+   "cv_rmse_sd": 0.13825813135125392,
+   "cv_r2": 0.3022890854761991,
+   "cv_r2_sd": 0.0507923203700872,
+   "test_rmse": 2.4628842082420865,
+   "test_mae": 1.973678871569112,
+   "test_r2": 0.2598778558286241
+  },
+  {
+   "varianta": "bez G1 a G2",
+   "model": "Lasso",
+   "cv_rmse": 2.2025700083677044,
+   "cv_rmse_sd": 0.14869069287420073,
+   "cv_r2": 0.29702656822196555,
+   "cv_r2_sd": 0.04776005037620909,
+   "test_rmse": 2.4809032764849865,
+   "test_mae": 2.0179000653494468,
+   "test_r2": 0.2490084067081625
+  },
+  {
+   "varianta": "bez G1 a G2",
+   "model": "Random Forest",
+   "cv_rmse": 2.1987676664915266,
+   "cv_rmse_sd": 0.13705937069112495,
+   "cv_r2": 0.297633771764664,
+   "cv_r2_sd": 0.06512241094196873,
+   "test_rmse": 2.3681292255303306,
+   "test_mae": 1.859215589055156,
+   "test_r2": 0.315732039907626
+  }
+ ],
+ "best": {
+  "s G1 a G2": "Lasso",
+  "bez G1 a G2": "Ridge"
+ },
+ "share_g": 0.9768677900604108,
+ "imp": {
+  "s G1 a G2": [
+   {
+    "lab": "G2",
+    "g": true,
+    "mean": 2.7711867184281913
+   },
+   {
+    "lab": "G1",
+    "g": true,
+    "mean": 0.07705481296727772
+   },
+   {
+    "lab": "věk",
+    "g": false,
+    "mean": 0.013898341290647284
+   },
+   {
+    "lab": "chození ven",
+    "g": false,
+    "mean": 0.007406026613504398
+   },
+   {
+    "lab": "alkohol – víkend",
+    "g": false,
+    "mean": 0.00693988953180615
+   },
+   {
+    "lab": "vzdělání otce",
+    "g": false,
+    "mean": 0.00617958390243392
+   },
+   {
+    "lab": "podpora školy",
+    "g": false,
+    "mean": 0.00535891772139729
+   },
+   {
+    "lab": "dřívější neúspěchy",
+    "g": false,
+    "mean": 0.003957594398598237
+   },
+   {
+    "lab": "povolání otce",
+    "g": false,
+    "mean": 0.0031615324593252743
+   },
+   {
+    "lab": "volný čas",
+    "g": false,
+    "mean": 0.003158868229695629
+   }
+  ],
+  "bez G1 a G2": [
+   {
+    "lab": "dřívější neúspěchy",
+    "g": false,
+    "mean": 0.4408176509080538
+   },
+   {
+    "lab": "chce na VŠ",
+    "g": false,
+    "mean": 0.21092465462817186
+   },
+   {
+    "lab": "čas na studium",
+    "g": false,
+    "mean": 0.046924782246015546
+   },
+   {
+    "lab": "věk",
+    "g": false,
+    "mean": 0.0426442442518297
+   },
+   {
+    "lab": "podpora školy",
+    "g": false,
+    "mean": 0.03753916991318027
+   },
+   {
+    "lab": "vzdělání matky",
+    "g": false,
+    "mean": 0.03325846290206558
+   },
+   {
+    "lab": "zdraví",
+    "g": false,
+    "mean": 0.02471777656894448
+   },
+   {
+    "lab": "škola (MS)",
+    "g": false,
+    "mean": 0.021967726262253105
+   },
+   {
+    "lab": "volný čas",
+    "g": false,
+    "mean": 0.017669191186676914
+   },
+   {
+    "lab": "důvod výběru školy",
+    "g": false,
+    "mean": 0.016171195694831726
+   }
+  ]
+ },
+ "ols_coef": [
+  {
+   "lab": "dřívější neúspěchy",
+   "b": -0.6952127736360871,
+   "p_holm": 2.2243537727392445e-10
+  },
+  {
+   "lab": "chce na VŠ",
+   "b": 0.5080755156344586,
+   "p_holm": 8.485445194884024e-06
+  },
+  {
+   "lab": "podpora školy",
+   "b": -0.34964713232128836,
+   "p_holm": 0.006522212349164242
+  },
+  {
+   "lab": "věk",
+   "b": 0.3315984930725479,
+   "p_holm": 0.039844682629324495
+  },
+  {
+   "lab": "škola (MS)",
+   "b": -0.30932592719533597,
+   "p_holm": 0.12028665915528741
+  },
+  {
+   "lab": "vzdělání matky",
+   "b": 0.30675399760776273,
+   "p_holm": 0.872102054490823
+  },
+  {
+   "lab": "čas na studium",
+   "b": 0.29339946925590976,
+   "p_holm": 0.08240103458299389
+  },
+  {
+   "lab": "pohlaví (muž)",
+   "b": -0.2627703633506522,
+   "p_holm": 0.3354242884173597
+  },
+  {
+   "lab": "povolání otce: školství",
+   "b": 0.24080938270919522,
+   "p_holm": 0.49352498335102557
+  },
+  {
+   "lab": "absence",
+   "b": -0.23389216150059577,
+   "p_holm": 0.4495829533702978
+  },
+  {
+   "lab": "chození ven",
+   "b": -0.21682959658995204,
+   "p_holm": 1.0
+  },
+  {
+   "lab": "mimoškolní aktivity",
+   "b": 0.18657171432866926,
+   "p_holm": 1.0
+  }
+ ],
+ "figures": [
+  {
+   "obr": 1,
+   "name": "chybejici_hodnoty",
+   "title": "Chybějící a nevalidní hodnoty podle proměnné",
+   "popis": "Nejvíc problémů mají absence (218 hodnot −1, tj. 34 % studentů) a internet (168 prázdných buněk). Povolání rodičů, důvod výběru školy a zástupce chybí vždy současně u 49 stejných studentů. Takto vysoký podíl chybějících hodnot nemůžeme vyřešit vyřazením řádků, protože bychom přišli o velkou část souboru. Testem proto ověřujeme, jestli chybějící hodnoty nesouvisejí s G3.",
+   "h0": "rozdělení G3 je stejné u studentů s chybějící a s vyplněnou hodnotou dané proměnné (chybění nesouvisí se známkou).",
+   "h1": "rozdělení G3 se mezi studenty s chybějící a vyplněnou hodnotou liší.",
+   "test": "Mann–Whitneyův U test pro každou z 5 proměnných. Zvolen proto, že G3 nemá normální rozdělení (viz kap. 3) a skupiny jsou nestejně velké. Pět testů najednou → Holmova korekce.",
+   "vysledek": "pohlaví (chybí 94): průměr G3 12,33 vs 12,16, p = 0,636, pHolm = 1,000; internet doma (chybí 163): průměr G3 12,09 vs 12,22, p = 0,809, pHolm = 1,000; věk (chybí 54): průměr G3 12,22 vs 12,18, p = 0,989, pHolm = 1,000; absence (chybí 214): průměr G3 12,32 vs 12,12, p = 0,442, pHolm = 1,000; povolání rodičů, důvod, zástupce (chybí 49): průměr G3 12,08 vs 12,20, p = 0,863, pHolm = 1,000",
+   "zaver": "H0 nezamítnuta u žádné proměnné. Chybění tedy se známkou zřejmě nesouvisí a imputace ani pairwise deletion výsledky systematicky nezkreslí.",
+   "p": "5 testů, Holm: 0× zamítnuto",
+   "verdict": "0/5 zamítnuto"
+  },
+  {
+   "obr": 2,
+   "name": "histogramy_znamek",
+   "title": "Histogramy známek G1, G2, G3",
+   "popis": "Všechny tři známky mají jeden vrchol kolem 10–13 bodů a jsou jen mírně zešikmené. U G3 (a částečně G2) je vidět oddělený sloupec na nule (15 studentů s G3 = 0). Tito studenti netvoří plynulé pokračování rozdělení, ale samostatnou skupinu. Pravděpodobně kurz nedokončili (rozbor v kap. 6). Průměr G3 všech studentů je 11,91, bez nul 12,19.",
+   "h0": "známka má normální rozdělení.",
+   "h1": "známka nemá normální rozdělení.",
+   "test": "Shapiro–Wilkův test normality (přednáška VMM-2), vhodný pro spojitou proměnnou a n < 5000. Tři testy najednou → Holmova korekce.",
+   "vysledek": "G1: W = 0,986, pHolm < 0,001; G2: W = 0,962, pHolm < 0,001; G3: W = 0,926, pHolm < 0,001",
+   "zaver": "H0 zamítáme u všech tří známek (pHolm < 0,05). Rozdělení známek není normální, hlavně kvůli nulám a diskrétní škále. Pro skupinová srovnání s G3 proto používáme převážně neparametrické testy (Mann–Whitney, Kruskal–Wallis, Spearman).",
+   "p": "3 testy, Holm",
+   "verdict": "3/3 zamítnuto"
+  },
+  {
+   "obr": 3,
+   "name": "qq_g3",
+   "title": "Q-Q graf finální známky G3 (n = 634)",
+   "popis": "Po vyřazení nul leží body téměř na přímce. Odchylky jsou malé a jsou vidět hlavně jako „schody“, protože G3 nabývá jen celých hodnot. Šikmost je 0,12 a špičatost −0,13, obojí blízko 0. Prakticky je tedy G3 bez nul přibližně normální. Odchylka od normality v obr. 2 tedy byla způsobená hlavně nulami (přednáška VMM-2: testy normality doplňovat vizuální kontrolou).",
+   "h0": "G3 (bez nul) má normální rozdělení.",
+   "h1": "G3 (bez nul) nemá normální rozdělení.",
+   "test": "D'Agostino–Pearsonův K² test (kombinuje šikmost a špičatost; odpovídá tomu, co ukazuje Q-Q graf).",
+   "vysledek": "K² = 2,03, p = 0,362; šikmost 0,12, špičatost −0,13",
+   "zaver": "p = 0,362 ≥ 0,05 → H0 nezamítáme. G3 bez nul lze považovat za přibližně normálně rozdělenou, takže parametrické metody (lineární regrese, ANOVA) jsou pro ni použitelné. Shapiro–Wilk je na diskrétní hodnoty citlivější (W = 0,977, p < 0,001), proto u skupinových srovnání kontrolujeme normalitu ve skupinách a případně volíme neparametrický test.",
+   "p": "p = 0,362",
+   "verdict": "nezamítnuta"
+  },
+  {
+   "obr": 4,
+   "name": "histogramy_vek_absence",
+   "title": "Histogramy věku a počtu absencí",
+   "popis": "Věk je soustředěný mezi 15 a 18 lety, starších studentů je jen několik. Absence jsou silně zešikmené doprava: většina studentů má 0–8 absencí (medián 2), několik jich má přes 20. Zajímavé je, že sudé počty jsou mnohem častější než liché, zřejmě se zapisují po dvouhodinových blocích. Kvůli šikmosti absencí používáme v korelacích Spearmanův koeficient.",
+   "h0": "šikmost rozdělení je nulová (rozdělení je symetrické).",
+   "h1": "rozdělení je zešikmené.",
+   "test": "Test šikmosti (D'Agostino skewtest), přímo testuje symetrii, kterou ukazuje histogram. Dva testy → Holmova korekce.",
+   "vysledek": "věk: šikmost 0,36, z = 3,53, pHolm < 0,001; absence (n = 431): šikmost 2,19, z = 12,19, pHolm < 0,001",
+   "zaver": "Absence: H0 zamítáme (silné pravostranné zešikmení). Věk: H0 zamítáme, šikmost je ale malá.",
+   "p": "2 testy, Holm",
+   "verdict": "2/2 zamítnuto"
+  },
+  {
+   "obr": 5,
+   "name": "boxplot_g1_g2_g3",
+   "title": "Boxploty známek G1, G2 a G3",
+   "popis": "Krabicové grafy ukazují medián, kvartily a odlehlé hodnoty. Mediány jsou 11 → 12 → 12 a průměry 11,50 → 11,75 → 12,19. Známky se během roku mírně zlepšují a rozptyl se příliš nemění. Odlehlé hodnoty dole jsou jednotlivci s velmi nízkými známkami.",
+   "h0": "rozdělení G1, G2 a G3 jsou stejná (známky se během roku nemění).",
+   "h1": "alespoň jedna známka se systematicky liší od ostatních.",
+   "test": "Friedmanův test, neparametrická obdoba ANOVA pro opakovaná měření (stejní studenti třikrát, známky nejsou normální). Post-hoc párové Wilcoxonovy testy s Holmovou korekcí.",
+   "vysledek": "χ² = 192,29, p < 0,001; post-hoc: G1–G2: průměrný rozdíl 0,25, pHolm < 0,001; G2–G3: průměrný rozdíl 0,43, pHolm < 0,001; G1–G3: průměrný rozdíl 0,69, pHolm < 0,001",
+   "zaver": "p < 0,001 → H0 zamítáme. Známky se během roku statisticky významně mění (mírný růst), rozdíly jsou ale v řádu desetin bodu.",
+   "p": "p < 0,001",
+   "verdict": "zamítnuta"
+  },
+  {
+   "obr": 6,
+   "name": "chi2_diagram",
+   "title": "χ² diagram – vícerozměrná normalita trojice G1, G2, G3",
+   "popis": "Graf z přednášky VMM-2 porovnává čtverce Mahalanobisových vzdáleností studentů od centroidu s kvantily rozdělení χ²(3). Při vícerozměrné normalitě by body ležely na přímce y = x. Většina bodů přímku sleduje a nad 97,5% kvantilem χ²(3) leží 17 studentů (2,7 %, očekávaných 2,5 %). Několik bodů je ale extrémně daleko (D² až 105). Jsou to studenti s nezvyklou kombinací známek: G1 = 10, G2 = 10, G3 = 1, G1 = 0, G2 = 11, G3 = 11, G1 = 10, G2 = 10, G3 = 16. Jde o vícerozměrně odlehlé hodnoty, které by v jednorozměrných histogramech nebyly vidět.",
+   "h0": "(G1, G2, G3) má trojrozměrné normální rozdělení.",
+   "h1": "trojice známek nemá vícerozměrné normální rozdělení.",
+   "test": "Mardiův test vícerozměrné šikmosti a špičatosti. Zobecňuje šikmost a špičatost na více rozměrů a navazuje na χ² diagram (oba vycházejí z Mahalanobisovy vzdálenosti).",
+   "vysledek": "šikmost: χ² = 421,24 (df = 10), p < 0,001; špičatost: z = 61,23, p < 0,001",
+   "zaver": "p < 0,001 → H0 zamítáme. Vícerozměrná normalita je porušená, hlavně kvůli těžkým koncům (několika odlehlým kombinacím známek). Při regresi G3 ~ G1 + G2 proto kontrolujeme rezidua.",
+   "p": "p < 0,001",
+   "verdict": "zamítnuta"
+  },
+  {
+   "obr": 7,
+   "name": "binarni_promenne",
+   "title": "Podíly kategorií binárních proměnných",
+   "popis": "Některé binární proměnné jsou velmi nevyrovnané: placené doučování má jen 6 % studentů, školní podporu 10 %, naopak na VŠ chce 89 %. U takových proměnných je malá skupina „vzácných“ studentů, a proto budou mít testy a modely nízkou sílu. Vyrovnané (blízko 50 %) jsou jen: mimoškolní aktivity: ano.",
+   "h0": "obě kategorie proměnné jsou zastoupeny stejně (50 : 50).",
+   "h1": "jedna kategorie převažuje.",
+   "test": "χ² test dobré shody (kategoriální data, očekávané četnosti > 5). 13 testů → Holmova korekce.",
+   "vysledek": "H0 zamítnuta u 12 z 13 proměnných (pHolm < 0,05).",
+   "zaver": "Kromě proměnných mimoškolní aktivity: ano je zastoupení kategorií významně nevyrovnané.",
+   "p": "13 testů, Holm",
+   "verdict": "12/13 zamítnuto"
+  },
+  {
+   "obr": 8,
+   "name": "ordinalni_promenne",
+   "title": "Četnosti ordinálních proměnných",
+   "popis": "Sloupce jsou obarvené od nejnižší (fialová) po nejvyšší úroveň škály (žlutá). Většina studentů má nulový počet neúspěchů (85 %), studuje do 5 hodin týdně a alkohol ve všední dny pije jen minimálně (úroveň 1: 69 %). O víkendu je spotřeba alkoholu rozprostřenější. Vztahy v rodině jsou většinou dobré (4–5). Vzdělání matky je rozložené rovnoměrněji než vzdělání otce.",
+   "h0": "všechny úrovně škály jsou zastoupeny stejně často (rovnoměrné rozdělení).",
+   "h1": "některé úrovně jsou častější než jiné.",
+   "test": "χ² test dobré shody s rovnoměrným rozdělením. 11 testů → Holmova korekce.",
+   "vysledek": "H0 zamítnuta u 11 z 11 proměnných.",
+   "zaver": "Žádná ordinální proměnná není rozložená rovnoměrně, odpovědi se soustředí na typické hodnoty. Proto na škálách 1–5 nepoužíváme IQR pravidlo pro odlehlé hodnoty: odstranilo by reálné, jen méně časté odpovědi.",
+   "p": "11 testů, Holm",
+   "verdict": "11/11 zamítnuto"
+  },
+  {
+   "obr": 9,
+   "name": "nominalni_promenne",
+   "title": "Četnosti nominálních proměnných",
+   "popis": "Nejčastější kategorie povolání matky i otce je „jiné“. Matky jsou častěji v domácnosti nebo ve školství, otcové častěji ve službách. Školu studenti nejčastěji vybírali kvůli nabídce kurzů a zákonným zástupcem je nejčastěji matka. Zajímá nás, zda povolání matky a otce spolu souvisejí: stejné povolání má 41 % párů rodičů.",
+   "h0": "povolání matky a povolání otce jsou nezávislá.",
+   "h1": "povolání matky a otce spolu souvisejí.",
+   "test": "χ² test nezávislosti v kontingenční tabulce 5 × 5 (obě proměnné nominální); síla vztahu Cramérovo V. Očekávaná četnost < 5 je v 8 z 25 buněk, test je tedy orientační.",
+   "vysledek": "χ² = 124,93, df = 16, p < 0,001, Cramérovo V = 0,23",
+   "zaver": "p < 0,001 → H0 zamítáme. Povolání rodičů spolu souvisejí, vztah je slabý až středně silný (V = 0,23). Rodiče často pracují ve stejném oboru, nejvíce v oborech zdravotnictví (5,4× častěji, než by odpovídalo nezávislosti) a školství (4,3×).",
+   "p": "p < 0,001",
+   "verdict": "zamítnuta"
+  },
+  {
+   "obr": 10,
+   "name": "korelacni_matice",
+   "title": "Korelační matice (Spearman) všech popisných proměnných a známek",
+   "popis": "Zelená znamená kladný vztah, růžová záporný, bílá žádný. Dvojice bez G3 počítáme na všech 649 studentech, dvojice s G3 na 634 studentech s G3 > 0. Nejvýraznější je blok G1–G2–G3 (ρ = 0,89 až 0,94). Mimo známky jsou korelace převážně slabé. Nejsilnější páry: vzdělání matky – vzdělání otce (ρ = 0,65); alkohol – všední dny – alkohol – víkend (ρ = 0,61); dřívější neúspěchy – G2 (ρ = −0,44); dřívější neúspěchy – G1 (ρ = −0,43); dřívější neúspěchy – G3 (ρ = −0,43); chození ven – alkohol – víkend (ρ = 0,37); chce na VŠ – G1 (ρ = 0,36). Proměnné tedy nejsou silně redundantní, ale tvoří menší skupiny (alkohol + chození ven, vzdělání rodičů, škola + bydliště). Pearsonova a Spearmanova matice se liší nejvýše o 0,08, závěry tedy na volbě koeficientu nezávisí.",
+   "h0": "mezi dvojicí proměnných není monotónní vztah (ρ = 0), pro každou ze všech dvojic.",
+   "h1": "ρ ≠ 0.",
+   "test": "Test významnosti Spearmanova korelačního koeficientu (ordinální a nenormální proměnné, přednáška VMM-4). 406 testů najednou → Holmova korekce.",
+   "vysledek": "Po korekci je významných 66 z 406 dvojic (16 %).",
+   "zaver": "H0 zamítáme u 66 dvojic. Ostatní korelace jsou tak slabé, že je od nuly nelze odlišit.",
+   "p": "406 testů, Holm",
+   "verdict": "66/406 zamítnuto"
+  },
+  {
+   "obr": 11,
+   "name": "korelace_s_g3",
+   "title": "Spearmanova korelace každé popisné proměnné s G3",
+   "popis": "Nejsilněji s G3 souvisí dřívější neúspěchy (ρ = −0,43), dále chce na VŠ (0,35), vzdělání matky (0,29), čas na studium (0,26), škola (MS) (−0,25). Kladně s G3 souvisí: chce na VŠ, vzdělání matky, čas na studium, vzdělání otce, internet doma, bydliště (město). Záporně: dřívější neúspěchy, škola (MS), alkohol – všední dny, absence, alkohol – víkend, pohlaví (muž), doba cesty do školy, volný čas, chození ven. Všechny korelace jsou ale nejvýše středně silné (|ρ| ≤ 0,43). Žádný jednotlivý faktor tedy G3 sám nevysvětluje.",
+   "h0": "mezi proměnnou a G3 není monotónní vztah (ρ = 0).",
+   "h1": "ρ ≠ 0.",
+   "test": "Test Spearmanova ρ (ordinální/binární proměnné, G3 není normální). 26 testů → Holmova korekce.",
+   "vysledek": "Významných po korekci: 15 z 26. Nevýznamné: zdraví, podpora školy, placené doučování, romantický vztah, rodiče žijí spolu, věk, rodina > 3 členové, podpora rodiny, vztahy v rodině, mateřská škola, mimoškolní aktivity.",
+   "zaver": "H0 zamítáme u 15 proměnných. Ty jsou kandidáty na prediktory v modelu (kap. 7).",
+   "p": "26 testů, Holm",
+   "verdict": "15/26 zamítnuto"
+  },
+  {
+   "obr": 12,
+   "name": "absence_g3",
+   "title": "Hustotní mapa: počet absencí vs. G3",
+   "popis": "Každá buňka je jedna kombinace (absence, G3), barva udává počet studentů (žlutá = nejvíc). Nejhustší oblast je u 0–4 absencí a známek 10–14. S rostoucími absencemi známky mírně klesají a hlavně ubývá vysokých známek, vztah je ale slabý a rozptyl velký. n = 420 (bez chybějících absencí).",
+   "h0": "mezi počtem absencí a G3 není monotónní vztah (ρ = 0).",
+   "h1": "ρ ≠ 0.",
+   "test": "Spearmanova korelace (absence jsou silně zešikmené, viz obr. 4). Pearson uveden pro srovnání.",
+   "vysledek": "Spearman ρ = −0,17, p < 0,001; Pearson r = −0,15, p = 0,002",
+   "zaver": "p < 0,001 → H0 zamítáme. Více absencí souvisí s nižší známkou, vztah je ale slabý: absence vysvětlují jen asi 3 % variability pořadí G3.",
+   "p": "p < 0,001",
+   "verdict": "zamítnuta"
+  },
+  {
+   "obr": 13,
+   "name": "g3_failures",
+   "title": "Boxploty G3 podle počtu dřívějších neúspěchů",
+   "popis": "Studenti bez předchozího neúspěchu mají medián G3 12, už jeden neúspěch znamená pokles mediánu na 10. Mezi 1, 2 a 3 neúspěchy jsou rozdíly menší (skupiny jsou ale malé). Je to nejsilnější jednotlivý negativní faktor v datech. (0: n = 543, medián 12, průměr 12,65, 1: n = 63, medián 10, průměr 9,60, 2: n = 15, medián 10, průměr 9,40, 3: n = 13, medián 9, průměr 8,69)",
+   "h0": "G3 má ve všech skupinách stejné rozdělení (počet neúspěchů s G3 nesouvisí).",
+   "h1": "alespoň jedna skupina se v G3 liší.",
+   "test": "Kruskal–Wallisův test: Shapiro–Wilk zamítl normalitu alespoň v jedné skupině (min. p < 0,001), Levene p < 0,001, proto neparametrický test místo ANOVA. Post-hoc párové Mann–Whitneyho testy s Holmovou korekcí.",
+   "vysledek": "H = 117,81, p < 0,001, ε² = 0,182; post-hoc: 0 vs 1: pHolm < 0,001; 0 vs 2: pHolm < 0,001; 0 vs 3: pHolm < 0,001; 1 vs 2: pHolm = 0,913; 1 vs 3: pHolm = 0,241; 2 vs 3: pHolm = 0,913",
+   "zaver": "p < 0,001 → H0 zamítáme. Počet neúspěchů s G3 významně souvisí. Post-hoc testy: významně se liší 0 vs 1, 0 vs 2, 0 vs 3; ostatní páry ne. Rozhodující je tedy, zda student už někdy neuspěl, ne kolikrát.",
+   "p": "p < 0,001",
+   "verdict": "zamítnuta"
+  },
+  {
+   "obr": 14,
+   "name": "g3_studytime",
+   "title": "Violin ploty G3 podle týdenního času na studium",
+   "popis": "Violin plot ukazuje celý tvar rozdělení, čárkované čáry jsou kvartily. S delší dobou studia se rozdělení posouvá k vyšším známkám, mezi 5–10 h a > 10 h už ale rozdíl není (skupina > 10 h je malá). (< 2 h: n = 204, medián 11, průměr 11,27, 2–5 h: n = 298, medián 12, průměr 12,38, 5–10 h: n = 97, medián 13, průměr 13,23, > 10 h: n = 35, medián 13, průměr 13,06)",
+   "h0": "G3 má ve všech skupinách stejné rozdělení.",
+   "h1": "alespoň jedna skupina se liší.",
+   "test": "Kruskal–Wallisův test: Shapiro–Wilk zamítl normalitu alespoň v jedné skupině (min. p < 0,001), Levene p = 0,083, proto neparametrický test místo ANOVA. Post-hoc Mann–Whitney s Holmovou korekcí.",
+   "vysledek": "H = 45,58, p < 0,001, ε² = 0,068; post-hoc: < 2 h vs 2–5 h: pHolm < 0,001; < 2 h vs 5–10 h: pHolm < 0,001; < 2 h vs > 10 h: pHolm = 0,003; 2–5 h vs 5–10 h: pHolm = 0,012; 2–5 h vs > 10 h: pHolm = 0,490; 5–10 h vs > 10 h: pHolm = 0,545",
+   "zaver": "p < 0,001 → H0 zamítáme. Čas na studium s G3 souvisí. Významně se liší páry: < 2 h vs 2–5 h, < 2 h vs 5–10 h, < 2 h vs > 10 h, 2–5 h vs 5–10 h. Nejhorší výsledky mají studenti s méně než 2 h studia týdně.",
+   "p": "p < 0,001",
+   "verdict": "zamítnuta"
+  },
+  {
+   "obr": 15,
+   "name": "g3_medu",
+   "title": "Boxploty G3 podle vzdělání matky",
+   "popis": "Studenti, jejichž matka má vysokoškolské vzdělání, mají výrazně vyšší G3 (průměr 13,37) než ostatní skupiny (11,21, 11,98, 12,01). Mezi nižšími stupni vzdělání jsou rozdíly malé. Kategorie 0 (žádné vzdělání, n = 6) je sloučená s kategorií 1, protože je příliš malá.",
+   "h0": "průměrná G3 je stejná ve všech skupinách podle vzdělání matky.",
+   "h1": "alespoň jedna skupina má jinou průměrnou G3.",
+   "test": "Jednofaktorová ANOVA s post-hoc Tukey HSD (mnohonásobné porovnání, přednáška VMM-4). Levene p = 0,026 (rozptyly se liší). Normalita ve skupinách není dokonalá, ANOVA je ale při velkých skupinách robustní. Pro jistotu výsledek ověřujeme i neparametrickým Kruskal–Wallisovým testem.",
+   "vysledek": "ANOVA F = 19,57, p < 0,001, η² = 0,085; Kruskal–Wallis H = 59,06, p < 0,001; Tukey HSD významné páry: 0–1 vs 2: p = 0,037; 0–1 vs 3: p = 0,047; 0–1 vs 4: p < 0,001; 2 vs 4: p < 0,001; 3 vs 4: p < 0,001",
+   "zaver": "p < 0,001 → H0 zamítáme. Vzdělání matky s G3 souvisí. Podle Tukey HSD se od ostatních odlišuje hlavně skupina s VŠ vzděláním. Efekt je malý (η² = 0,085, tj. 8,5 % rozptylu G3).",
+   "p": "p < 0,001",
+   "verdict": "zamítnuta"
+  },
+  {
+   "obr": 16,
+   "name": "g3_higher",
+   "title": "Violin ploty G3 podle zájmu o studium na VŠ",
+   "popis": "Studenti, kteří chtějí na VŠ, mají G3 výrazně vyšší (medián 12 vs. 10). Celé jejich rozdělení je posunuté nahoru. Skupina „nechce“ je ale malá (n = 64). Motivace (nebo dlouhodobě lepší výsledky, které k ní vedou) patří k nejsilnějším faktorům.",
+   "h0": "rozdělení G3 je v obou skupinách stejné.",
+   "h1": "rozdělení G3 se liší.",
+   "test": "Mann–Whitneyův U test: Shapiro–Wilk zamítl normalitu (min. p < 0,001) a G3 je diskrétní škála, proto neparametrický test.",
+   "vysledek": "U = 6192, p < 0,001, rank-biseriální r = −0,66",
+   "zaver": "p < 0,001 → H0 zamítáme. Zájem o VŠ souvisí s výrazně vyšší G3 (velký efekt). Kauzalitu ale z dat určit nelze.",
+   "p": "p < 0,001",
+   "verdict": "zamítnuta"
+  },
+  {
+   "obr": 17,
+   "name": "g3_binarni",
+   "title": "Boxploty G3 podle školy, pohlaví, bydliště, internetu, podpory školy a vztahu",
+   "popis": "Šest binárních proměnných, které jsou zajímavé pro výzkumnou otázku 1. Nejvýraznější rozdíl je mezi školami: studenti GP mají vyšší G3 než MS. Ženy mají o něco vyšší známky než muži, studenti z města a s internetem doma také. Studenti se školní podporou mají známky nižší. Podporu zřejmě dostávají právě slabší studenti, nejde tedy o negativní účinek podpory. Rozdíly jsou v řádu 1 bodu.",
+   "h0": "rozdělení G3 je v obou skupinách stejné (pro každou ze 6 proměnných).",
+   "h1": "rozdělení G3 se mezi skupinami liší.",
+   "test": "Mann–Whitneyův U test (G3 není normální, skupiny jsou nestejně velké). 6 testů → Holmova korekce.",
+   "vysledek": "škola: průměr 12,61 (GP) vs 11,35 (MS), pHolm < 0,001; pohlaví: průměr 12,51 (ženy) vs 11,66 (muži), pHolm = 0,001; bydliště: průměr 11,68 (venkov) vs 12,40 (město), pHolm = 0,001; internet doma: průměr 11,49 (ne) vs 12,41 (ano), pHolm = 0,004; podpora školy: průměr 12,28 (ne) vs 11,45 (ano), pHolm = 0,030; romantický vztah: průměr 12,31 (ne) vs 11,97 (ano), pHolm = 0,164",
+   "zaver": "H0 zamítáme u: škola, pohlaví, bydliště, internet doma, podpora školy. U ostatních se rozdíl neprokázal.",
+   "p": "6 testů, Holm",
+   "verdict": "5/6 zamítnuto"
+  },
+  {
+   "obr": 18,
+   "name": "g3_walc",
+   "title": "Boxploty G3 podle konzumace alkoholu o víkendu",
+   "popis": "Do úrovně 3 jsou mediány G3 prakticky stejné, u úrovní 4 a 5 (častá konzumace) jsou známky nižší. Vztah tedy není lineární: výrazněji se projevuje až vysoká spotřeba. (1: n = 243, medián 13, průměr 12,56, 2: n = 148, medián 12, průměr 12,43, 3: n = 114, medián 12, průměr 12,28, 4: n = 86, medián 11, průměr 11,16, 5: n = 43, medián 11, průměr 11,05)",
+   "h0": "G3 má ve všech skupinách stejné rozdělení.",
+   "h1": "alespoň jedna skupina se liší.",
+   "test": "Kruskal–Wallisův test: Shapiro–Wilk zamítl normalitu alespoň v jedné skupině (min. p < 0,001), Levene p = 0,278, proto neparametrický test místo ANOVA. Doplňkově Spearmanova korelace pro monotónní trend.",
+   "vysledek": "H = 24,73, p < 0,001, ε² = 0,033; Spearman ρ = −0,17, p < 0,001",
+   "zaver": "p < 0,001 → H0 zamítáme. Konzumace alkoholu o víkendu s G3 souvisí, efekt je ale malý a projevuje se hlavně u nejvyšších úrovní.",
+   "p": "p < 0,001",
+   "verdict": "zamítnuta"
+  },
+  {
+   "obr": 19,
+   "name": "walc_sex",
+   "title": "Sloupcový graf: konzumace alkoholu o víkendu podle pohlaví",
+   "popis": "Ženy nejčastěji uvádějí nejnižší úroveň 1 (48 %), u mužů je rozdělení posunuté k vyšším úrovním (úroveň 4–5: muži 35 %, ženy 9 %). Alkohol tak může částečně zprostředkovávat rozdíl ve známkách mezi pohlavími (obr. 17–18).",
+   "h0": "konzumace alkoholu o víkendu nezávisí na pohlaví.",
+   "h1": "konzumace alkoholu souvisí s pohlavím.",
+   "test": "χ² test nezávislosti v kontingenční tabulce 2 × 5 (kategoriální proměnné, všechny očekávané četnosti ≥ 5); síla vztahu Cramérovo V.",
+   "vysledek": "χ² = 63,17, df = 4, p < 0,001, Cramérovo V = 0,34",
+   "zaver": "p < 0,001 → H0 zamítáme. Muži pijí o víkendu významně více než ženy (V = 0,34, středně slabý vztah).",
+   "p": "p < 0,001",
+   "verdict": "zamítnuta"
+  },
+  {
+   "obr": 20,
+   "name": "hotelling_skola",
+   "title": "Boxploty G1, G2, G3 podle školy (vícerozměrné srovnání)",
+   "popis": "Studenti školy GP (n = 422) mají ve všech třech obdobích vyšší známky než studenti MS (n = 212). Rozdíl průměrů je 1,46, 1,19 a 1,25 bodu. Místo tří samostatných t-testů testujeme celý vektor známek najednou (přednáška VMM-2).",
+   "h0": "vektory středních hodnot (G1, G2, G3) jsou v obou školách stejné.",
+   "h1": "vektory středních hodnot se liší.",
+   "test": "Hotellingův T² test pro dva nezávislé výběry (vícerozměrné zobecnění t-testu; bere v úvahu korelace mezi G1, G2, G3). Po zamítnutí následují simultánní testy jednotlivých složek Fj podle přednášky. Předpoklad vícerozměrné normality je narušen (obr. 6), test je ale při velkých skupinách robustní.",
+   "vysledek": "T² = 45,18, F = 15,01 (df = 3, 630), p < 0,001; kritická hodnota F0,95 = 2,62; simultánní testy: FG1 = 14,76, FG2 = 10,04, FG3 = 10,66",
+   "zaver": "p < 0,001 → H0 zamítáme. Školy se v profilu známek liší. Podle simultánních testů je rozdíl prokázán u G1, G2, G3.",
+   "p": "p < 0,001",
+   "verdict": "zamítnuta"
+  },
+  {
+   "obr": 21,
+   "name": "vif",
+   "title": "Faktor zvětšení rozptylu (VIF) všech prediktorů modelu včetně G1 a G2",
+   "popis": "VIFj = 1 / (1 − Rj²), kde Rj² je podíl vysvětlené variability j-tého prediktoru ostatními prediktory (přednáška VMM-4). Nejvyšší VIF mají G1 (5,05) a G2 (5,04), tj. na hranici pásma „vyžaduje pozornost“ (5–10). Žádná proměnná nepřesahuje 10. Všechny popisné proměnné mají VIF nejvýše 2,6, multikolinearita mezi nimi tedy není problém. Zvýšené VIF u G1 a G2 vzniká tím, že spolu silně korelují: v modelu s oběma známkami nejde spolehlivě oddělit jejich individuální vliv.",
+   "h0": "G1 a G2 spolu lineárně nekorelují (ρ = 0), tj. nejsou zdrojem multikolinearity.",
+   "h1": "G1 a G2 jsou lineárně korelované.",
+   "test": "Test Pearsonova korelačního koeficientu (dvojice s nejvyšším VIF; obě proměnné numerické). Samotné VIF je popisná míra bez testu.",
+   "vysledek": "r = 0,881, p < 0,001; VIF max = 5,05",
+   "zaver": "p < 0,001 → H0 zamítáme. G1 a G2 jsou silně korelované. Koeficienty u nich v regresi proto mají větší nejistotu (viz kap. 6), ostatní prediktory multikolinearitou zatížené nejsou.",
+   "p": "p < 0,001",
+   "verdict": "zamítnuta"
+  },
+  {
+   "obr": 22,
+   "name": "scree_plot",
+   "title": "Scree plot – vlastní čísla korelační matice",
+   "popis": "Vlastní čísla klesají pozvolna, bez výrazného „lokte“. První komponenta vysvětluje jen 10,7 % a první dvě 19,7 % rozptylu. Kaiserovo kritérium ponechává 10 komponent, přísnější paralelní analýza (porovnání s náhodnými daty) 8 komponent (fialově), které dohromady vysvětlují 50,0 %. Informace v datech je tedy rozprostřená do mnoha slabých dimenzí: popisné proměnné nemají jednu dominantní společnou osu. Vhodnost dat pro PCA/FA měří KMO = 0,642, což je slabé až průměrné (> 0,6 je přijatelné).",
+   "h0": "korelační matice je jednotková (proměnné jsou nekorelované a PCA nemá smysl).",
+   "h1": "mezi proměnnými existují korelace, které lze PCA shrnout.",
+   "test": "Bartlettův test sféricity (předpoklad pro PCA i faktorovou analýzu).",
+   "vysledek": "χ² = 2139,0, df = 325, p < 0,001; KMO = 0,642",
+   "zaver": "p < 0,001 → H0 zamítáme. Proměnné jsou korelované a PCA i FA mají smysl. Struktura je ale slabá (nízké vlastní hodnoty, KMO jen kolem 0,6).",
+   "p": "p < 0,001",
+   "verdict": "zamítnuta"
+  },
+  {
+   "obr": 23,
+   "name": "pca_biplot",
+   "title": "PCA biplot – studenti v rovině PC1 × PC2, šipky = zátěže proměnných",
+   "popis": "Body jsou studenti obarvení podle G3 (tmavě modrá = nízká, zelená/žlutá = střední, červená = vysoká), černé křížky jsou studenti s G3 = 0 (korelace s G3 počítáme bez nich, n = 634). Šipky ukazují proměnné s největšími zátěžemi. Proměnné, jejichž šipky míří stejným směrem, spolu kladně korelují. PC1 tvoří hlavně: vzdělání matky (0,60), vzdělání otce (0,55), chce na VŠ (0,52). PC2 tvoří hlavně: alkohol – víkend (0,66), alkohol – všední dny (0,57), chození ven (0,48). Body tvoří jeden souvislý mrak bez oddělených skupin. Barvy se ale mění podél PC1: studenti na straně kladných hodnot PC1 mají v průměru vyšší G3.",
+   "h0": "skóre komponenty (PC1, resp. PC2) nesouvisí s G3 (ρ = 0).",
+   "h1": "ρ ≠ 0.",
+   "test": "Spearmanova korelace skóre komponenty s G3 (G3 nenormální). Dva testy → Holmova korekce.",
+   "vysledek": "PC1: ρ = 0,47, pHolm < 0,001; PC2: ρ = −0,01, pHolm = 0,858",
+   "zaver": "PC1: H0 zamítáme; PC2: H0 nezamítáme. Hlavní osa variability popisných proměnných s G3 středně souvisí, i když G3 do PCA nevstupovala. Zázemí a studijní profil studenta tedy nese o známce část informace.",
+   "p": "2 testy, Holm",
+   "verdict": "1/2 zamítnuto"
+  },
+  {
+   "obr": 24,
+   "name": "fa_zateze",
+   "title": "Faktorová analýza – zátěže 4 faktorů po rotaci varimax",
+   "popis": "Zobrazujeme jen proměnné s |zátěží| ≥ 0,3. Rotace varimax vede k jednoduché struktuře: každá proměnná sytí převážně jeden faktor (přednáška VMM-9). Interpretace faktorů: F1: alkohol – víkend (0,85), alkohol – všední dny (0,70), chození ven (0,41), pohlaví (muž) (0,34); F2: vzdělání matky (0,82), vzdělání otce (0,77); F3: bydliště (město) (0,62), škola (MS) (−0,51), doba cesty do školy (−0,44); F4: chce na VŠ (0,52), dřívější neúspěchy (−0,51), věk (−0,45). Čtyři faktory jsme zvolili podle zalomení scree plotu a interpretovatelnosti. Dohromady vysvětlují 20,4 % celkového rozptylu. Komunality jsou většinou nízké (medián 0,12): velká část variability každé proměnné je specifická a faktory ji nevysvětlují.",
+   "h0": "4 společné faktory stačí k vysvětlení korelací mezi 26 proměnnými.",
+   "h1": "k vysvětlení korelací je potřeba více než 4 faktorů.",
+   "test": "Test věrohodnostním poměrem (Bartlettova korekce) pro počet faktorů v ML faktorové analýze. Odhad modelu: maximální věrohodnost, rotace varimax.",
+   "vysledek": "χ² = 566,7, df = 227, p < 0,001",
+   "zaver": "p < 0,001 → H0 zamítáme. 4 faktory formálně nestačí. Zbylé korelace jsou ale slabé a rozptýlené, takže další faktory by byly těžko interpretovatelné. Faktory proto používáme jako popisné souhrnné indexy, ne jako přesný model.",
+   "p": "p < 0,001",
+   "verdict": "zamítnuta"
+  },
+  {
+   "obr": 25,
+   "name": "fa_skore_g3",
+   "title": "Korelace faktorových skóre s G3",
+   "popis": "Pro každého studenta jsme spočítali faktorové skóre a korelovali ho s G3. Popisky faktorů jsou dvě proměnné s nejvyšší zátěží. Pořadí podle síly vztahu s G3: F2: vzdělání matky, vzdělání otce (ρ = 0,28); F4: chce na VŠ, dřívější neúspěchy (ρ = 0,24); F3: bydliště (město), škola (MS) (ρ = 0,20); F1: alkohol – víkend, alkohol – všední dny (ρ = −0,19). Faktor životního stylu (alkohol, chození ven) souvisí s G3 záporně, faktory zázemí a motivace kladně.",
+   "h0": "faktorové skóre nesouvisí s G3 (ρ = 0).",
+   "h1": "ρ ≠ 0.",
+   "test": "Spearmanova korelace (G3 nenormální). 4 testy → Holmova korekce.",
+   "vysledek": "F1: ρ = −0,19, pHolm < 0,001; F2: ρ = 0,28, pHolm < 0,001; F3: ρ = 0,20, pHolm < 0,001; F4: ρ = 0,24, pHolm < 0,001",
+   "zaver": "H0 zamítáme u 4 ze 4 faktorů.",
+   "p": "4 testy, Holm",
+   "verdict": "4/4 zamítnuto"
+  },
+  {
+   "obr": 26,
+   "name": "volba_k",
+   "title": "Volba počtu shluků k-means: metoda lokte a silueta",
+   "popis": "Křivka lokte klesá plynule bez jasného zlomu. Siluetový koeficient je pro všechna k nízký (max. 0,087 při k = 2; pro k = 3 0,071). Hodnoty pod 0,25 znamenají, že shluky nejsou oddělené. Pro popis volíme k = 3, protože tři skupiny se dobře interpretují (viz profily níže) a silueta se proti k = 2 liší jen málo.",
+   "h0": "data nemají shlukovou strukturu, tj. silueta k-means (k = 3) není vyšší než u dat se stejnými marginálními rozděleními, ale bez korelací (náhodná permutace každého sloupce).",
+   "h1": "silueta skutečných dat je vyšší než u permutovaných dat.",
+   "test": "Permutační test (30 permutací). Pro silueta neexistuje parametrický test, permutace zachová rozdělení každé proměnné a zničí vztahy mezi nimi.",
+   "vysledek": "silueta data = 0,071, permutace: průměr 0,053, max 0,092; p = 0,194",
+   "zaver": "p = 0,194 ≥ 0,05 → H0 nezamítáme. Data netvoří přirozeně oddělené skupiny: studenti vyplňují jeden souvislý mrak. Výsledek k-means proto bereme jako segmentaci (rozdělení mraku na části s odlišným průměrným profilem), ne jako objev skutečných typů studentů. I taková segmentace je užitečná pro popis, viz další obrázky.",
+   "p": "p = 0,194",
+   "verdict": "nezamítnuta"
+  },
+  {
+   "obr": 27,
+   "name": "dendrogram",
+   "title": "Dendrogram hierarchického shlukování (Ward, euklidovská vzdálenost)",
+   "popis": "Dendrogram ukazuje postupné spojování studentů do shluků (zobrazeno posledních 40 spojení). Výška spojení odpovídá nárůstu vnitroshlukové variability. Řez (čárkovaná čára) dělí studenty na 3 shluky o velikosti 248, 38, 363. Wardovy shluky jsou jinak velké než shluky k-means (barvy dendrogramu proto s barvami S1–S3 nesouvisejí). Hierarchické shlukování používáme jako nezávislou kontrolu k-means: kdyby obě metody našly stejné skupiny, byla by struktura věrohodnější.",
+   "h0": "rozdělení do shluků podle Wardovy metody a podle k-means jsou nezávislá (metody se neshodují).",
+   "h1": "rozdělení spolu souvisejí.",
+   "test": "χ² test nezávislosti kontingenční tabulky shluků Ward × k-means; míra shody: upravený Randův index (ARI, 0 = shoda náhodná, 1 = úplná shoda).",
+   "vysledek": "χ² = 230,2, df = 4, p < 0,001; ARI = 0,266",
+   "zaver": "p < 0,001 → H0 zamítáme. Rozdělení obou metod spolu souvisejí, shoda je ale jen částečná (ARI = 0,266, daleko od 1). Výsledek shlukování tedy závisí na zvolené metodě, což potvrzuje, že data nemají výrazné přirozené shluky.",
+   "p": "p < 0,001",
+   "verdict": "zamítnuta"
+  },
+  {
+   "obr": 28,
+   "name": "profily_shluku",
+   "title": "Profily shluků – průměrná standardizovaná hodnota proměnných",
+   "popis": "Heatmapa ukazuje 16 proměnných, ve kterých se shluky nejvíc liší (0 = celkový průměr; zelená = nad průměrem, růžová = pod průměrem). Velikosti: S1 n = 133, S2 n = 197, S3 n = 319. Popis shluků podle tří nejvýraznějších odchylek: S1: alkohol – víkend ↑, alkohol – všední dny ↑, pohlaví (muž) ↑; S2: vzdělání matky ↓, vzdělání otce ↓, škola (MS) ↑; S3: vzdělání matky ↑, škola (MS) ↓, vzdělání otce ↑. Shluky se tedy liší hlavně životním stylem (alkohol, chození ven, pohlaví) a rodinným zázemím (vzdělání rodičů, škola, bydliště).",
+   "h0": "rozdělení proměnné je ve všech shlucích stejné (pro každou z 26 proměnných).",
+   "h1": "alespoň jeden shluk se v proměnné liší.",
+   "test": "Kruskal–Wallisův test (3 skupiny, ordinální/binární proměnné). 26 testů → Holmova korekce. Pozn.: shluky byly vytvořeny z týchž proměnných, test proto jen popisuje, které proměnné shluky definují.",
+   "vysledek": "Významné rozdíly po korekci u 21 z 26 proměnných.",
+   "zaver": "H0 zamítáme u 21 proměnných. Shluky jsou definovány kombinací mnoha proměnných, nejvíce těmi v grafu.",
+   "p": "26 testů, Holm",
+   "verdict": "21/26 zamítnuto"
+  },
+  {
+   "obr": 29,
+   "name": "g3_shluky",
+   "title": "Boxploty G3 ve shlucích nalezených metodou k-means",
+   "popis": "Shluky vznikly bez znalosti známek, přesto se v G3 liší (S1: n = 126, medián 10, průměr 10,38, S2: n = 190, medián 11, průměr 11,67, S3: n = 318, medián 13, průměr 13,21). Studenti s G3 = 0 v grafu nejsou (nemají známku). Do shluků patří takto: S1: 7, S2: 7, S3: 1. I když jde spíš o segmentaci než o přirozené skupiny, ukazuje to nezávisle na kap. 4, že profil studenta (zázemí a životní styl) se známkou souvisí. Překryv krabic je ale velký: příslušnost ke shluku sama o sobě G3 přesně neurčuje.",
+   "h0": "G3 má ve všech shlucích stejné rozdělení.",
+   "h1": "alespoň jeden shluk se v G3 liší.",
+   "test": "Kruskal–Wallisův test: Shapiro–Wilk zamítl normalitu alespoň v jedné skupině (min. p < 0,001), Levene p = 0,039, proto neparametrický test místo ANOVA. Post-hoc Mann–Whitney s Holmovou korekcí.",
+   "vysledek": "H = 118,56, p < 0,001, ε² = 0,185; post-hoc: S1 vs S2: pHolm < 0,001; S1 vs S3: pHolm < 0,001; S2 vs S3: pHolm < 0,001",
+   "zaver": "p < 0,001 → H0 zamítáme. Shluky se v G3 významně liší, i když známky do shlukování nevstupovaly.",
+   "p": "p < 0,001",
+   "verdict": "zamítnuta"
+  },
+  {
+   "obr": 30,
+   "name": "tsne",
+   "title": "t-SNE projekce studentů (perplexita 30)",
+   "popis": "t-SNE (přednáška VMM-10) zachovává hlavně lokální sousedství: blízcí studenti mají podobný profil. Vlevo jsou body obarvené podle shluku k-means. Shluky zabírají různé oblasti mapy, hranice mezi nimi jsou ale plynulé, což potvrzuje nízkou siluetu. Vpravo jsou body obarvené podle G3 (modrá = nízká, červená = vysoká), černé křížky jsou studenti s G3 = 0 (test počítáme bez nich). Vysoké a nízké známky nejsou na mapě úplně promíchané, tvoří mírné „ostrůvky“. (Pozn.: vzdálenosti mezi vzdálenými skupinami a velikosti shluků v t-SNE nejsou interpretovatelné.)",
+   "h0": "studenti, kteří jsou si v t-SNE mapě blízcí (10 nejbližších sousedů), nemají podobnější G3, než by odpovídalo náhodě.",
+   "h1": "blízcí studenti mají podobnější G3 (prostorová autokorelace G3 v mapě).",
+   "test": "Permutační test (999 permutací G3): statistika = Spearmanova korelace G3 studenta s průměrnou G3 jeho 10 nejbližších sousedů v mapě. Pro t-SNE neexistuje parametrický test.",
+   "vysledek": "pozorovaná ρ = 0,459, permutace: průměr −0,008, max 0,158; p = 0,001",
+   "zaver": "p = 0,001 < 0,05 → H0 zamítáme. Podobnost v popisných proměnných se promítá i do podobnosti známek (středně silný vztah). To odpovídá výsledkům PCA a shlukování.",
+   "p": "p = 0,001",
+   "verdict": "zamítnuta"
+  },
+  {
+   "obr": 31,
+   "name": "g1_g2_vs_g3",
+   "title": "Hustotní mapy: G1 vs. G3 a G2 vs. G3 (všech 649 studentů)",
+   "popis": "Každá buňka je kombinace dvou známek, barva udává počet studentů (žlutá = nejvíc). Body leží těsně podél diagonály y = x, s G2 ještě těsněji než s G1. Pod diagonálou na ose G3 = 0 je vidět řada studentů s nenulovými G1/G2, ale nulovou G3. To jsou případy, kdy G3 nijak nenavazuje na předchozí výkon (viz níže).",
+   "h0": "G1 (resp. G2) a G3 jsou lineárně nekorelované (ρ = 0).",
+   "h1": "ρ ≠ 0.",
+   "test": "Pearsonův korelační koeficient: proměnné jsou numerické a vztah je lineární. Počítáno na n = 634 (bez G3 = 0), pro srovnání i se všemi 649 studenty. Dva testy → Holmova korekce.",
+   "vysledek": "G1–G3: r = 0,866 (s nulami 0,826); G2–G3: r = 0,934 (s nulami 0,919); obě pHolm < 0,001",
+   "zaver": "H0 zamítáme u obou dvojic. Vztah je velmi silný, s G2 silnější (G2 je časově blíž). Nuly vztah zeslabují, protože nenavazují na předchozí známky.",
+   "p": "p < 0,001",
+   "verdict": "zamítnuta"
+  },
+  {
+   "obr": 32,
+   "name": "rozdil_g3_prumer",
+   "title": "Histogram rozdílu G3 − (G1 + G2)/2",
+   "popis": "Rozdíl je soustředěný kolem nuly, většina studentů má G3 do ±1 bodu od průměru G1 a G2. Rozdělení je ale posunuté mírně doprava: G3 je v průměru o 0,56 bodu vyšší než průměr předchozích známek (63 % studentů má G3 vyšší, 18 % nižší). Kdyby G3 byla průměrem, byly by všechny hodnoty 0 nebo ±0,5 (zaokrouhlení).",
+   "h0": "medián rozdílu G3 − (G1 + G2)/2 je nulový (G3 se systematicky neliší od průměru).",
+   "h1": "medián rozdílu je nenulový.",
+   "test": "Wilcoxonův párový test (rozdíl párových měření, rozdělení rozdílů není normální; nulové rozdíly test vynechává).",
+   "vysledek": "W = 20412, p < 0,001; průměrný rozdíl 0,56, medián 0,50",
+   "zaver": "p < 0,001 → H0 zamítáme. G3 je systematicky mírně vyšší než průměr G1 a G2: studenti se ke konci roku v průměru zlepšují.",
+   "p": "p < 0,001",
+   "verdict": "zamítnuta"
+  },
+  {
+   "obr": 33,
+   "name": "rezidua_g1g2",
+   "title": "Hustotní mapa reziduí modelu G3 ~ G1 + G2",
+   "popis": "92 % reziduí leží v pásmu ±1,5 bodu kolem nuly a nemají zjevný trend, lineární model je tedy vhodný. 4 reziduí je pod −3: studenti s výrazným propadem na konci roku. Normalitu reziduí Shapiro–Wilk zamítá (W = 0,886, p < 0,001), hlavně kvůli těžkým koncům. Odhady koeficientů jsou při n = 634 přesto spolehlivé, p-hodnoty je ale třeba brát orientačně.",
+   "h0": "rozptyl reziduí je konstantní (homoskedasticita).",
+   "h1": "rozptyl reziduí závisí na G1/G2 (heteroskedasticita).",
+   "test": "Breusch–Paganův test (regrese čtverců reziduí na G1 a G2, LM = n·R²). Ověřuje předpoklad lineární regrese, který graf reziduí vizuálně ukazuje.",
+   "vysledek": "LM = 2,29, df = 2, p = 0,318",
+   "zaver": "p = 0,318 ≥ 0,05 → H0 nezamítáme. Homoskedasticitu nelze zamítnout. Rozptyl chyb je pro slabé i silné studenty podobný, předpoklad lineární regrese je splněn.",
+   "p": "p = 0,318",
+   "verdict": "nezamítnuta"
+  },
+  {
+   "obr": 34,
+   "name": "profil_nul",
+   "title": "Profil studentů s G3 = 0 ve srovnání s ostatními",
+   "popis": "Graf porovnává studenty, kteří kurz nedokončili (G3 = 0), s ostatními. Nejde o dělení podle výše známky, ale o jiný jev: nedokončení kurzu. Studenti s nulou jsou skoro všichni ze školy MS a častěji už dříve neuspěli, nechtějí na VŠ a jsou starší. Všichni mají absence 0 nebo chybějící (4× chybí), u studentů, kteří přestali chodit, je to zjevně nezaznamenaný údaj, ne skutečná nulová docházka. Skupina má jen 15 studentů, takže testy mají malou sílu a nevýznamný rozdíl neznamená, že rozdíl neexistuje.",
+   "h0": "podíl studentů s danou vlastností je mezi studenty s G3 = 0 a ostatními stejný (pro každou ze 6 vlastností).",
+   "h1": "podíl se liší.",
+   "test": "Fisherův exaktní test pro tabulku 2 × 2: skupina s nulou je malá a očekávané četnosti jsou pod 5, takže χ² test nelze použít. 6 testů → Holmova korekce.",
+   "vysledek": "škola MS: 14/15 vs. 33 %, pHolm < 0,001; aspoň 1 dřívější neúspěch: 9/15 vs. 14 %, pHolm < 0,001; nechce na VŠ: 5/15 vs. 10 %, pHolm = 0,045; věk 18 a více let: 9/13 vs. 26 %, pHolm = 0,006; studium méně než 2 h týdně: 8/15 vs. 32 %, pHolm = 0,196; muž: 7/11 vs. 41 %, pHolm = 0,214",
+   "zaver": "H0 zamítáme u 4 vlastností: škola MS, aspoň 1 dřívější neúspěch, nechce na VŠ, věk 18 a více let. Nedokončení kurzu tedy souvisí hlavně se školou a se studijní historií studenta. Pro včasné odhalení ohrožených studentů je to důležitá informace, kterou model G3 (kap. 7) nezachytí.",
+   "p": "6 testů, Holm",
+   "verdict": "4/6 zamítnuto"
+  },
+  {
+   "obr": 35,
+   "name": "srovnani_modelu",
+   "title": "Sloupcový graf: R² modelů s G1/G2 a bez nich (průměr ± sd z 25 CV běhů)",
+   "popis": "S předchozími známkami dosahují všechny modely R² kolem 0,87 (nejlepší Lasso). Bez G1 a G2 klesne R² na 0,30 (nejlepší Ridge). Ostatní proměnné tedy vysvětlují zhruba 30 % rozptylu G3, G1 a G2 přidají dalších zhruba 57 %. Rozdíly mezi typy modelů jsou v rámci jedné varianty malé. Nelineární Random Forest nepřináší proti lineárním modelům velké zlepšení, vztahy v datech jsou tedy převážně jednoduché (aditivní).",
+   "h0": "nejlepší model bez G1/G2 (Ridge) a nejlepší model s G1/G2 (Lasso) mají stejnou očekávanou chybu RMSE.",
+   "h1": "očekávané RMSE se liší.",
+   "test": "Korigovaný párový t-test podle Nadeaua a Bengia na 25 párových CV bězích. Běžný párový t-test by kvůli překryvu trénovacích dat podceňoval rozptyl, korekce to napravuje.",
+   "vysledek": "průměrný rozdíl RMSE (bez − s) = 1,266 bodu, t = 15,56, df = 24, p < 0,001",
+   "zaver": "p < 0,001 → H0 zamítáme. Předchozí známky zlepšují predikci velmi výrazně. Model s G1/G2 je ale z velké části „známka ze známky“, takže pro pochopení faktorů je důležitější model bez nich.",
+   "p": "p < 0,001",
+   "verdict": "zamítnuta"
+  },
+  {
+   "obr": 36,
+   "name": "skutecna_vs_predikovana",
+   "title": "Hustotní mapy: skutečná vs. predikovaná G3 na testovací množině",
+   "popis": "Vlevo model s G1 a G2: body leží těsně kolem diagonály (test RMSE 0,92, R² 0,896). Vpravo model bez G1 a G2: predikce jsou „stažené“ ke středu (zhruba 9–15 bodů). Model nedokáže rozpoznat velmi slabé ani velmi silné studenty, nadhodnocuje nízké a podhodnocuje vysoké známky (test RMSE 2,46, R² 0,260). Je to typické pro model se slabými prediktory.",
+   "h0": "model bez G1/G2 (Ridge) nepredikuje lépe než prostý průměr (baseline).",
+   "h1": "model bez G1/G2 má nižší chybu než průměr.",
+   "test": "Korigovaný párový t-test (Nadeau–Bengio) na RMSE z 25 CV běhů. Doplňkově Pearsonova korelace skutečné a predikované G3 na nezávislé testovací množině.",
+   "vysledek": "snížení RMSE proti baseline = 0,450 bodu, t = 8,89, p < 0,001; test: r(s G1/G2) = 0,949, r(bez G1/G2) = 0,515, p < 0,001",
+   "zaver": "p < 0,001 → H0 zamítáme. Popisné proměnné (zázemí, návyky, životní styl) mají reálnou prediktivní hodnotu. Vysvětlují ale jen menší část rozptylu G3: individuální predikce bez předchozích známek je nepřesná.",
+   "p": "p < 0,001",
+   "verdict": "zamítnuta"
+  },
+  {
+   "obr": 37,
+   "name": "dulezitost_promennych",
+   "title": "Permutační důležitost proměnných (Random Forest, testovací množina)",
+   "popis": "Důležitost = o kolik se zhorší RMSE na testovacích datech, když hodnoty proměnné náhodně promícháme (30 opakování, chybové úsečky = sd). Vlevo (s G1, G2) jednoznačně dominuje G2, předchozí známky tvoří 98 % celkové důležitosti. Ostatní proměnné jsou vedle nich téměř nevýznamné, model tedy hlavně „opisuje“ G2. Vpravo (bez G1, G2) jsou nejdůležitější: dřívější neúspěchy, chce na VŠ, čas na studium, věk, podpora školy.",
+   "h0": "pořadí důležitosti proměnných podle Random Forestu nesouvisí s pořadím velikosti jejich koeficientů v lineární regresi (obr. níže), tj. žebříček faktorů závisí na zvoleném modelu.",
+   "h1": "oba modely řadí proměnné podobně.",
+   "test": "Spearmanova korelace mezi permutační důležitostí (RF, bez G1/G2) a |standardizovaným koeficientem| OLS přes všech 30 proměnných (u nominálních proměnných max. |koeficient| dummy proměnných).",
+   "vysledek": "ρ = 0,474, p = 0,008, n = 30 proměnných",
+   "zaver": "p = 0,008 < 0,05 → H0 zamítáme. Žebříček důležitosti je mezi lineárním a nelineárním modelem konzistentní, takže hlavní faktory nejsou artefaktem jednoho modelu.",
+   "p": "p = 0,008",
+   "verdict": "zamítnuta"
+  },
+  {
+   "obr": 38,
+   "name": "ols_koeficienty",
+   "title": "Standardizované koeficienty lineární regrese G3 bez G1 a G2 (20 největších)",
+   "popis": "Koeficient udává, o kolik bodů se změní očekávaná G3, když proměnná vzroste o jednu směrodatnou odchylku a ostatní proměnné zůstanou stejné. Výsledek je tak očištěný od vzájemných souvislostí prediktorů, na rozdíl od jednoduchých korelací v kap. 4. Model na všech 634 studentech má R² = 0,377 (upravené 0,336), F = 9,21, p < 0,001. Nejsilnější vliv: dřívější neúspěchy (−0,70), chce na VŠ (+0,51), podpora školy (−0,35), věk (+0,33), škola (MS) (−0,31), vzdělání matky (+0,31).",
+   "h0": "koeficient proměnné je nulový (proměnná po zohlednění ostatních G3 neovlivňuje), pro každý z koeficientů.",
+   "h1": "koeficient je nenulový.",
+   "test": "t-test regresních koeficientů OLS (n = 634, 39 prediktorů). 39 testů → Holmova korekce. Celkový F-test modelu.",
+   "vysledek": "Po korekci významné: dřívější neúspěchy (β = −0,70, pHolm < 0,001), chce na VŠ (β = 0,51, pHolm < 0,001), podpora školy (β = −0,35, pHolm = 0,007), věk (β = 0,33, pHolm = 0,040)",
+   "zaver": "H0 zamítáme u 4 prediktorů. Ostatní proměnné po zohlednění těchto faktorů samostatně G3 neovlivňují (jejich vliv se překrývá s jinými proměnnými, nebo je příliš slabý).",
+   "p": "39 testů, Holm",
+   "verdict": "4/39 zamítnuto"
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+  "n": 649,
+  "grades": {
+    "mean": {
+      "G1": 11.4,
+      "G2": 11.57,
+      "G3": 11.91
+    },
+    "median": {
+      "G1": 11.0,
+      "G2": 11.0,
+      "G3": 12.0
+    },
+    "std": {
+      "G1": 2.75,
+      "G2": 2.91,
+      "G3": 3.23
+    },
+    "skew": {
+      "G1": -0.0,
+      "G2": -0.36,
+      "G3": -0.91
+    }
+  },
+  "class_balance": {
+    "n_pass": 549,
+    "n_fail": 100,
+    "pass_pct": 84.6,
+    "bands": {
+      "Fail (0–9)": 100,
+      "Sufficient (10–11)": 201,
+      "Good (12–13)": 154,
+      "Very good (14–15)": 112,
+      "Excellent (16–20)": 82
+    }
+  },
+  "binary_shares": {
+    "school": 34.8,
+    "sex": 40.5,
+    "address": 69.6,
+    "famsize": 70.4,
+    "Pstatus": 87.7,
+    "schoolsup": 10.5,
+    "famsup": 61.3,
+    "paid": 6.0,
+    "activities": 48.5,
+    "nursery": 80.3,
+    "higher": 89.4,
+    "internet": 82.9,
+    "romantic": 36.8
+  },
+  "absences": {
+    "mean": 3.6,
+    "median": 2.0,
+    "max": 32,
+    "zero_pct": 26.5,
+    "p95": 10.600000000000023,
+    "skew": 2.4
+  },
+  "failures": {
+    "skew": 3.09,
+    "counts": {
+      "0": 549,
+      "1": 70,
+      "2": 16,
+      "3": 14
+    }
+  }
+}

@@ -17,3 +17,8 @@ graph TD
     style D fill:#fff,stroke:#666,stroke-width:1px,color:#000
     style E fill:#fff,stroke:#666,stroke-width:1px,color:#000
 ```
+
+# FINÁLNÍ PROJEKT (větev klarus)
+
+Kompletní analýza, report, prezentace a podklady k obhajobě jsou ve složce
+[`klarus_projekt/`](klarus_projekt/). Průvodce (i pro AI agenty): [`klarus_projekt/README.md`](klarus_projekt/README.md).

@@ -1,0 +1,4 @@
+cluster,name,n,share_pct,mean_G3,median_G3,pass_rate_pct,top_profile_z
+C0,"C0 · High-risk, lower-SES",140,21.571648690292758,9.82857142857143,10.0,67.85714285714286,Weekend alcohol +1.18; Workday alcohol +1.09; Sex (F/M) +0.86; Mother's education -0.31; Father's education -0.20
+C1,"C1 · Low-risk, lower-SES",213,32.81972265023113,11.431924882629108,11.0,79.34272300469483,Weekend alcohol -0.49; Workday alcohol -0.35; Sex (F/M) -0.44; Mother's education -0.66; Father's education -0.68
+C2,"C2 · Low-risk, higher-SES",296,45.60862865947612,13.22972972972973,13.0,96.28378378378379,Weekend alcohol -0.21; Workday alcohol -0.27; Sex (F/M) -0.09; Mother's education +0.62; Father's education +0.58
