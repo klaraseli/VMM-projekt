@@ -6,7 +6,7 @@ Cílem projektu je vícerozměrná analýza, testování statistických hypotéz
 * Zdroj datasetu: [UCI Machine Learning Repository – Student Performance](https://archive.ics.uci.edu/dataset/320/student+performance)
 
 Finální výstup k obhajobě je [prezentace](klarus_projekt/report/prezentace.pptx).
-[Podrobný report](klarus_projekt/report/report.html) slouží jako podklad.
+[Mluvený scénář](klarus_projekt/report/mluvena_rec_10min.md) a [podrobný report](klarus_projekt/report/report.html) slouží jako podklady.
 
 ---
 
